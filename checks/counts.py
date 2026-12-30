@@ -1,10 +1,11 @@
-"""Control of the column counts of Section 7 (|P| >= 3): evaluates (N1)-(N4) from their definitions.
+"""Control of the column counts of Section 7 (|P| >= 3): evaluates (N1)-(N5) from their definitions,
+with the extra condition for the pair F in (N1) at the levels with A not empty.
 A control only; the inequalities are proved in the text.   usage: python counts.py <largest a>"""
 import sys
 from itertools import combinations
 from math import ceil
 
-J1 = [0, 1, 2, 4, 8, 17]
+J1 = [0, 1, 2, 4, 8, 17, 29]
 def J(M):
     v = len([p for p in M if p > 2])
     return 0 if not M else (2 * J1[v] + 1 if 2 in M else J1[v])
@@ -63,8 +64,8 @@ for a in range(30, int(sys.argv[1]) + 1):
                 if set(N) | set(C) == set(P) and all(ap[p] > 2 for p in N):
                     kap = max(ap[p] - 1 for p in N)
                     u = (q - 1) * astar + 3 if q > 1 else max(kap - 1, 3)
-                    if aN < a: need('N4', u + aN, a - 2 - (2 if 2 in C else 0), a, P, N, C)
-                    else: need('N4', u + 2, a // min(ap.values()), a, P, N, C)
+                    if aN < a: need('N5', u + aN, a - 2 - (2 if 2 in C else 0), a, P, N, C)
+                    else: need('N5', u + 2, a // min(ap.values()), a, P, N, C)
                 # L != K_1: all Lambda with prime divisors in P, up to q+1 (larger ones behave as q+1)
                 for Lam in range(2, q + 3):
                     if any(p not in P for p in primes(Lam)) and Lam < q + 1: continue
@@ -89,17 +90,18 @@ for a in range(30, int(sys.argv[1]) + 1):
                                     lower = big or (A and Lam > prod(p * p for p in A)) or not A
                                     lowA = big or any(Lam % (p * p) == 0 and Lam // (p * p) >= (prod(x * x for x in A) if A else 2) for p in P)
                                     if lowA: need('N1', 1 + a // 2, om, a, P, N, C, Lam, A2, A3)
-                                    elif lower: need('N1a', 5, om, a, P, N, C, Lam)
+                                    if lowA and A and 2 in C: need('N1F', max(max(ap[p] for p in A), 4 + J2), om - 3, a, P, N, C, Lam, A2, A3)
+                                    if not lowA and lower: need('N1a', 5, om, a, P, N, C, Lam)
                                     aA3 = prod(ap[p] for p in A3)
                                     far = a - beta - Z - 4
                                     if A3:
-                                        need('N2p', 1 + a // 2, far, a, P, A2, A3)
-                                        if aA3 == 3: need('N2p3', 10 + 3 * J2, far, a, P, A2, A3)
-                                        if aA3 == 4: need('N2p4', 9 + 4 * J2, far, a, P, A2, A3)
+                                        need('N3', 1 + a // 2, far, a, P, A2, A3)
+                                        if aA3 == 3: need('N3-3', 10 + 3 * J2, far, a, P, A2, A3)
+                                        if aA3 == 4: need('N3-4', 9 + 4 * J2, far, a, P, A2, A3)
                                     if big and aP == a and all(x > 2 for x in ap.values()) and 2 not in C:
                                         need('N2', 1 + a - a // min(ap.values()), om, a, P)
-                                    if aN < a: need('N3', beta + dd + 3 + e * astar + aN, a, a, P, N, C, Lam, A2, A3)
+                                    if aN < a: need('N4', beta + dd + 3 + e * astar + aN, a, a, P, N, C, Lam, A2, A3)
                                     else:
-                                        need('N3a', dd + 2, a // 2, a, P)
-                                        if ap.get(2, 4) >= 4: need('N3b', dd + 2, a // max(ap.values()), a, P)
+                                        need('N4a', dd + 2, a // 2, a, P)
+                                        if ap.get(2, 4) >= 4: need('N4b', dd + 2, a // max(ap.values()), a, P)
 print('inequalities checked: %d  violated: %d  least slack: %s   COMPLETE' % (checked, bad, slack))

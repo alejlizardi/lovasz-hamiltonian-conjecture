@@ -1,5 +1,6 @@
-"""Runs the construction of the proof for |P| <= 2 (World I, Section 7, and World II, Section 6)
-literally on random voltage data and walks every cycle.
+"""Runs the construction of the proof for |P| <= 2 (World I, Sections 5 and 6 of proof/main.pdf without Section 6.6,
+and World II, Sections 4.2 and 4.3: Propositions 4.1 and 4.2) on random voltage data and walks every cycle.
+Not covered: Proposition 4.1 (2) for odd n, Propositions 4.3 and 4.4, and Section 7.
 
 This is a TEST of the text on random samples.  No step of the proof rests on it.
 usage: python small_primes.py <first seed> <number of seeds> [max points] [all|parity|combined|twochange]
@@ -213,7 +214,7 @@ class Run:
         return self.ring_ok(H, pi, parity=False)
 
     def parity_after(self, pi, m, k):
-        """is f_2 = 1 after the step, if m pairs in all are made?  (Lemma `parity`)"""
+        """is f_2 = 1 after the step, if m pairs in all are made?  (Lemma 3.6)"""
         j = self.j
         if 2 not in self.C or self.sigma[2] is None or j != self.sigma[2]:
             return True
@@ -235,7 +236,7 @@ class Run:
         rich = cl >= 4
         self.log['level %s k=%d |A|=%d' % ('rich' if rich else 'poor', k, len(A))] += 1
         pi0 = self.pi(j)
-        # the pair F (Lemma `pair F`): in a copy of its own, or in the first copy that is used here
+        # the pair F (Section 5.4 (F)): in a copy of its own, or in the first copy that is used here
         fc = []
         if pairF:
             effF = self.effF(pairF)
@@ -951,7 +952,7 @@ class Run:
 
 
 class RunII(Run):
-    """World II, P = {2, q} (Proposition II2) and P = {p} (Proposition II1, case (1))"""
+    """World II, P = {2, q} (Proposition 4.2) and P = {p} (Proposition 4.1, case (1))"""
 
     def pairs2(self, c, ops, rings):
         """level 2: pairs ops (list of x) and rings at the distances in `rings`, in one copy"""
@@ -987,7 +988,7 @@ class RunII(Run):
             return False
         s2 = self.sigma.get(2) if len(self.P) == 2 else 2
         if len(self.P) == 2 and 2 not in self.P:
-            return False                       # two odd primes: Propositions star and II-two
+            return False                       # two odd primes: Propositions 4.3 and 4.4
         real = [j for j in range(2, n) if K[j].n != K[j - 1].n]
         j1 = max(real) if real else 1
         inX = j1 <= 2
@@ -1272,7 +1273,7 @@ def admissible(R):
             return False
     if K1zero and 2 in R.P and False:
         return False
-    # Lemma T3
+    # Lemma 2.9
     for p in R.P:
         if R.K[R.n - 1].p(p) == R.K[1].p(p) and R.K[1].p(p) > 1 and R.kpj[1, p] >= R.ap[p] and R.kpj[1, p] >= 2:
             return False

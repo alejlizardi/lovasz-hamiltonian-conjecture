@@ -1,4 +1,4 @@
-"""Voltage-graph model of the graphs H\\G used in the proof (Section 4 of proof/main.pdf).
+"""Voltage-graph model of the graphs H\\G used in the proof (Section 2 of proof/main.pdf).
 
 L is a finite abelian group with an automorphism sigma.  The rows are a path b_0..b_{n-1}; each row
 has a columns; the edge e_i = (b_{i-1}, b_i) carries a voltage m_i in L.  Points of the full cover are

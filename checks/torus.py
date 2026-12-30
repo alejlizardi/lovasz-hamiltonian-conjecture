@@ -1,6 +1,7 @@
-"""Finite check used in proof/odd-primes.pdf, Lemma 2.1: the three base cycles on C_3 x C_5 and C_5 x C_3.
-Checks that each word is a Hamiltonian cycle with the stated winding numbers and with properties (1)-(4),
-and (control) repeats the insertion of two rows / two columns up to 17 x 17.   usage: python torus.py"""
+"""Finite check used in proof/odd-primes.pdf, Lemma 3.2: the three base cycles on C_3 x C_5 and C_5 x C_3.
+Checks that each word is a Hamiltonian cycle with the stated winding numbers and with properties (1)-(4), and that it
+has a row cut and a column cut where two new rows or columns can be inserted.  The insertion itself is proved in the
+text and is not carried out here.   usage: python torus.py"""
 from itertools import product
 
 STEP = {'R': (1, 0), 'L': (-1, 0), 'U': (0, 1), 'D': (0, -1)}
