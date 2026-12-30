@@ -10,6 +10,8 @@ This repository is a collection of partial results on the **Lovász conjecture**
 |---|---|---|---|
 | Hamiltonian cycles in Cayley graphs of nilpotent groups: abelian commutator subgroup (so class at most 3), or at most two primes dividing the order | [`nilpotent-groups/`](nilpotent-groups/) | [`main.pdf`](nilpotent-groups/proof/main.pdf), [`odd-primes.pdf`](nilpotent-groups/proof/odd-primes.pdf) | complete proof, not reviewed by a mathematician |
 
+If the preview of a PDF does not load on GitHub, download it directly: [main.pdf](https://github.com/alejlizardi/lovasz-hamiltonian-conjecture/releases/latest/download/main.pdf), [odd-primes.pdf](https://github.com/alejlizardi/lovasz-hamiltonian-conjecture/releases/latest/download/odd-primes.pdf).
+
 The folder has the exact statements (Theorems 1 to 5), a [plain-text outline](nilpotent-groups/OUTLINE.md), a [table of the checks that were made](nilpotent-groups/RESULTS.md) and test programs.
 
 A formalization in Lean, on the platform Prove2Me, is planned. Nothing is formalized yet.

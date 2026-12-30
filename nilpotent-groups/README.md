@@ -34,6 +34,8 @@ For groups of prime-power order these statements were known (Witte 1986). What w
 | [`RESULTS.md`](RESULTS.md) | table of the results, with the checks that were made |
 | [`checks/`](checks/) | test programs, and one small finite check used by Theorem 4 |
 
+If the preview of a PDF does not load on GitHub, download it directly: [main.pdf](https://github.com/alejlizardi/lovasz-hamiltonian-conjecture/releases/latest/download/main.pdf), [odd-primes.pdf](https://github.com/alejlizardi/lovasz-hamiltonian-conjecture/releases/latest/download/odd-primes.pdf).
+
 ## How it was checked
 
 Independent runs of AI systems, which first tried to prove each statement without seeing the proof, checked the earlier notes from which these texts were made. They found several errors, which were repaired. The texts were then rewritten; in `main.pdf` the part on at most two primes (Propositions 4.1 and 4.2, Sections 5 and 6) is new or rewritten. Three further independent runs then read the present texts. They found no false theorem, but four incomplete places in `main.pdf`, which were repaired. The repairs themselves have not been read by an independent run yet. [`RESULTS.md`](RESULTS.md) says for each result what was done.

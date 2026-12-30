@@ -4,7 +4,7 @@ title: "Progress on the Lovász conjecture: Hamiltonian cycles in Cayley graphs 
 type: software
 authors:
   - alias: alejlizardi
-version: "nilpotent-groups-v1.0"
+version: "nilpotent-groups-v1.1"
 date-released: "2026-12-30"
 repository-code: "https://github.com/alejlizardi/lovasz-hamiltonian-conjecture"
 # CC-BY-4.0 applies to the texts, MIT to the programs in checks/ (see README.md).
@@ -34,6 +34,6 @@ preferred-citation:
   title: "Hamiltonian cycles in Cayley graphs of nilpotent groups with abelian commutator subgroup"
   authors:
     - alias: alejlizardi
-  version: "1.0"
+  version: "1.1"
   url: "https://github.com/alejlizardi/lovasz-hamiltonian-conjecture"
   license: CC-BY-4.0

@@ -19,12 +19,14 @@
 \allowdisplaybreaks
 \title{Hamiltonian cycles in Cayley graphs of nilpotent groups\\ of order $p^aq^b$, $p$ and $q$ odd}
 \author{\texttt{alejlizardi}\thanks{Found and written by an AI system and checked only by other runs of AI systems. No mathematician has reviewed this text, and it is not formalized.}}
-\date{Version 1.0}
+\date{Version 1.1}
 \begin{document}\maketitle
 \begin{abstract}
 We prove that every connected Cayley graph of a nilpotent group of order $p^aq^b\ge3$, with $p$ and $q$ different odd primes, has a Hamiltonian cycle. There is no condition on the nilpotency class or on the generating set. On the way we show: if every prime divisor of the order of a nilpotent group $G$ is larger than the number of these primes, and a generating set $T$ lies in one coset of a proper normal subgroup, then the Cayley digraph of $G$ with the arcs $g\to gs$, $s\in T$, has a directed
 Hamiltonian circuit. For groups of prime-power order this is a theorem of Witte.
 \end{abstract}
+
+\paragraph{Recent related work.} Wu and Peng \cite{WuPeng} treat the product of a $p$-group and a cyclic $q$-group for large $q$, for odd $p$ (for $p=2$ under further conditions); for odd $q$ and odd $p$ these groups are among those treated here. Nakanishi \cite{Nakanishi} claims Hamiltonian cycles for all vertex-transitive graphs of odd order, which would contain the undirected result of this text. We could not confirm the proof and do not use it. As far as we know, neither text has been refereed.
 
 \section{Layered digraphs}
 All groups are finite. For a nilpotent group $K$ let $V(K)=K/\Phi(K)=\bigoplus_\ell V_\ell(K)$, $V_\ell(K)$ an $\F_\ell$-vector space. A subset generates $K$ if and only if its image generates $V(K)$. $K$ acts trivially on $V(K)$ by conjugation. $\pi(G)$ is the set of the prime divisors of $|G|$.
@@ -146,7 +148,9 @@ In each case the reserved layers with at least two labels give by \ref{P} a rich
 \end{proof}
 
 \begin{thebibliography}{9}
+\bibitem{Nakanishi} M. Nakanishi, Proof of Lov\'asz conjecture for odd order, arXiv:2407.00646, 2024.
 \bibitem{W} D. Witte, Cayley digraphs of prime-power order are hamiltonian, Journal of Combinatorial Theory, Series B 40 (1986), 107--112. doi:10.1016/0095-8956(86)90068-7.
+\bibitem{WuPeng} P. Wu and Q. Peng, Hamilton cycles in Cayley graphs of products of a $p$-group and a cyclic $q$-group, Zenodo, December 2026. \url{https://zenodo.org/records/25065401}.
 \end{thebibliography}
 \noindent\small The method of Lemma \ref{pass} is that of \cite{W}. This text was found and written by an AI system. Please report errors as an issue in the repository.
 \end{document}
