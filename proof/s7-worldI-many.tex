@@ -41,12 +41,12 @@ In the case $A=A^3=P$ S2, S3 are empty.
 
 \begin{lemma}[the first step]\label{lem:first3}
 Let $j=j_1$. We reach a Hamiltonian cycle of $K_{j-1}\backslash G$ with at least $2$ clean copies and the prescribed parity, with the depth
-\[\begin{array}{ll}
-d=2&\text{if }A=\emptyset\text{ and no pair is needed for the parity;}\quad d=4\text{ if }A=\emptyset\text{ and one is needed};\\
-d=4+J_2\ (J_2\le3),\ \ d=\max(8,J_2+1)\ (J_2\ge4)&\text{if }A^3=\emptyset\ne A^2\text{ and the parity is not prescribed};\\
-d=6+J_2&\text{if }A^3=\emptyset\neq A^2\text{ and the parity is prescribed};\\
-d=4&\text{if }A^3\ne\emptyset;\ \text{but }d=6\text{ if }3\in A^3\text{ has the largest $a_p$ in $A^3$ and }k_3=3,
-\end{array}\]
+\begin{itemize}
+\item $A=\emptyset$: $d=2$ if no pair is needed for the parity, $d=4$ if one is needed;
+\item $A^3=\emptyset\ne A^2$, parity not prescribed: $d=4+J_2$ if $J_2\le3$, $d=\max(8,J_2+1)$ if $J_2\ge4$;
+\item $A^3=\emptyset\neq A^2$, parity prescribed: $d=6+J_2$;
+\item $A^3\ne\emptyset$: $d=4$, but $d=6$ if $3\in A^3$ has the largest $a_p$ in $A^3$ and $k_3=3$,
+\end{itemize}
 if the following columns exist: $x\le a-\beta-Z-4$ for $x=10+3J_2$ if $a_{A^3}=3$, for $x=9+4J_2$ if $a_{A^3}=4$, for $x=1+a/2$, and, if $A^3=P$ and $a=a_P$, for $x=1+a-Q_0$.
 \end{lemma}
 \begin{proof}

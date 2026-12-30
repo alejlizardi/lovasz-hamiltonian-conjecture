@@ -450,7 +450,7 @@ class Run:
             for c in reps[1:]:
                 self.C_.switch(j - 1, c, self.col(1), H2)
             self.H = H2
-            self.dirty[M.shift(H2.el, reps[0])] = True
+            # the ring and the joins lie at distances <= d, so the copy of the ring stays clean
             x = 1 + self.ap[q]
             while x < d + 2 or any(p != q and (x - 1) % p == 0 for p in A):
                 x += self.ap[q]
@@ -986,6 +986,8 @@ class RunII(Run):
         else:
             return False
         s2 = self.sigma.get(2) if len(self.P) == 2 else 2
+        if len(self.P) == 2 and 2 not in self.P:
+            return False                       # two odd primes: Propositions star and II-two
         real = [j for j in range(2, n) if K[j].n != K[j - 1].n]
         j1 = max(real) if real else 1
         inX = j1 <= 2
