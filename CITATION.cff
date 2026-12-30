@@ -1,17 +1,23 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below. It was found and written by an AI system and has not been reviewed by a mathematician."
-title: "Hamiltonian cycles in Cayley graphs of nilpotent groups with abelian commutator subgroup"
+message: "If you use this work, please cite the text named under preferred-citation. It was found and written by an AI system and has not been reviewed by a mathematician."
+title: "Progress on the Lovász conjecture: Hamiltonian cycles in Cayley graphs of nilpotent groups"
 type: software
 authors:
   - alias: alejlizardi
-version: "1.0"
+version: "nilpotent-groups-v1.0"
+repository-code: "https://github.com/alejlizardi/lovasz-hamiltonian-conjecture"
+# CC-BY-4.0 applies to the texts, MIT to the programs in checks/ (see README.md).
+license:
+  - CC-BY-4.0
+  - MIT
 abstract: >-
-  A proof that every connected Cayley graph of a finite nilpotent group with
-  abelian commutator subgroup and at least three elements has a Hamiltonian
-  cycle; in particular this holds for nilpotency class at most 3. Also for
-  nilpotent groups of any class whose order has at most two prime divisors. A
-  case of the Lovasz conjecture on vertex-transitive graphs. Found and written
-  by an AI system, not reviewed by a mathematician, not formalized.
+  Partial results on the Lovasz conjecture on vertex-transitive graphs. This
+  release: a proof that every connected Cayley graph of a finite nilpotent
+  group with abelian commutator subgroup and at least three elements has a
+  Hamiltonian cycle; in particular this holds for nilpotency class at most 3.
+  Also for nilpotent groups of any class whose order has at most two prime
+  divisors. Found and written by an AI system, not reviewed by a
+  mathematician, not formalized.
 keywords:
   - Lovasz conjecture
   - Hamiltonian cycle
@@ -22,3 +28,11 @@ keywords:
   - metabelian group
   - abelian commutator subgroup
   - p-group
+preferred-citation:
+  type: generic
+  title: "Hamiltonian cycles in Cayley graphs of nilpotent groups with abelian commutator subgroup"
+  authors:
+    - alias: alejlizardi
+  version: "1.0"
+  url: "https://github.com/alejlizardi/lovasz-hamiltonian-conjecture"
+  license: CC-BY-4.0
