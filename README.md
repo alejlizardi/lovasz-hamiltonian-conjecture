@@ -64,7 +64,7 @@ The programs in `checks/` build the cycles of Sections 4 to 6 on random data and
 
 ## Planned
 
-A formalization in Lean, on the platform Prove2Me, is planned. It is meant to begin with a smaller result, nilpotent groups whose order has exactly three prime divisors, all at least 5.
+A formalization in Lean, on the platform Prove2Me, is planned. It is meant to begin with a smaller result, nilpotent groups (of any class) whose order has exactly three prime divisors, all at least 5. The proof of that result is not in this repository yet.
 
 ## Keywords and related questions
 
