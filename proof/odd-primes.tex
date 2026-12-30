@@ -22,7 +22,7 @@
 \date{Version 1.0}
 \begin{document}\maketitle
 \begin{abstract}
-We prove that every connected Cayley graph of a nilpotent group of order $p^aq^b\ge3$, with $p$ and $q$ odd primes, has a Hamiltonian cycle. There is no condition on the nilpotency class or on the generating set. On the way we show: if every prime divisor of the order of a nilpotent group $G$ is larger than the number of these primes, and a generating set $T$ lies in one coset of a proper normal subgroup, then the Cayley digraph of $G$ with the arcs $g\to gs$, $s\in T$, has a directed
+We prove that every connected Cayley graph of a nilpotent group of order $p^aq^b\ge3$, with $p$ and $q$ different odd primes, has a Hamiltonian cycle. There is no condition on the nilpotency class or on the generating set. On the way we show: if every prime divisor of the order of a nilpotent group $G$ is larger than the number of these primes, and a generating set $T$ lies in one coset of a proper normal subgroup, then the Cayley digraph of $G$ with the arcs $g\to gs$, $s\in T$, has a directed
 Hamiltonian circuit. For groups of prime-power order this is a theorem of Witte.
 \end{abstract}
 
@@ -93,7 +93,7 @@ Let $G$ be as in Theorem \ref{digraph}, $|G|\ge3$, $S=S^{-1}$ a generating set. 
 
 \section{Order $p^aq^b$}
 \begin{theorem}\label{main}
-Let $G$ be nilpotent, $|G|=p^aq^b\ge3$ with odd primes $p,q$. Every connected Cayley graph of $G$ has a Hamiltonian cycle.
+Let $G$ be nilpotent, $|G|=p^aq^b\ge3$ with odd primes $p\ne q$. Every connected Cayley graph of $G$ has a Hamiltonian cycle.
 \end{theorem}
 
 \begin{lemma}[cycles on a torus]\label{torus}
@@ -107,7 +107,7 @@ Let $P,Q\ge3$ be odd, $C_P\square C_Q$ the graph on $\Z_P\times\Z_Q$ with the $\
 If $Q\ge5$, there are Hamiltonian cycles with (1)--(4) and $(|x|,|y|)=(2,1)$, and others with $(|x|,|y|)=(0,1)$. If $P\ge5$, there are some with (1)--(4) and $(|x|,|y|)=(2,1)$. Reflections change the signs of $x$ and $y$ independently and keep (1)--(4).
 \end{lemma}
 \begin{proof}
-\emph{Base cycles}, from $(0,0)$, with $R,L=\pm(1,0)$, $U,D=\pm(0,1)$: on $C_3\square C_5$ $RRURRURRURRULLU$ with $(2,1)$ and $RRURRULLUULDLUU$ with $(0,1)$; on $C_5\square C_3$ $RRRRURRURDRURRU$ with $(2,1)$. (1)--(4) are checked directly, see \texttt{checks/torus.py}.
+\emph{Base cycles}, from $(0,0)$, with $R,L=\pm(1,0)$, $U,D=\pm(0,1)$: on $C_3\square C_5$ $RRURRURR\allowbreak URRULLU$ with $(2,1)$ and $RRURRULL\allowbreak UULDLUU$ with $(0,1)$; on $C_5\square C_3$ $RRRRURRU\allowbreak RDRURRU$ with $(2,1)$. (1)--(4) are checked directly, see \texttt{checks/torus.py}.
 
 \emph{Two new rows} $n_1,n_2$ between the rows $j_0$ and $j_0+1$. Let the $\sigma$-edges with position in the row $j_0$ be in the columns $c_1,\dots,c_k$, in cyclic order, $1\le k<P$. Let $c_i'=c_{i+1}-1$. Replace the edge at $c_i$ by the path $(c_i,j_0),(c_i,n_1),\dots,(c_i',n_1),(c_i',n_2),\dots,(c_i,n_2),(c_i,j_0+1)$. These paths cover the new rows; we have a Hamiltonian cycle on $C_P\square C_{Q+2}$ with the same $(x,y)$, and all old positions remain. (1) New $\sigma$-positions are $(c_i',n_1),(c_i,n_2)$. As $k<P$, some block has at least two columns, so there are $\tau$-positions $(c,n_1),(c,n_2)$ for some $c$: put one
 into $A_1$ for each new row, put them into $Z$; they give the second pair of (4), the first one is untouched. The new rows carry $k<P$ $\sigma$-positions again, so the step can be repeated there. For a column cut with $1\le k'<Q$ $\tau$-edges crossing it the step raises $k'$ by at most $2$ and $Q$ by $2$. \emph{Two new columns}: the transposed step at a cut with $1\le k'<Q$ $\tau$-edges between the columns $l_0$ and $l_0+1$, in the rows $r$: the positions $(l_0,r)$ remain, the new $\tau$-positions in the new columns $m_1,m_2$ extend $A_2$ and $Z$, and there are new $\sigma$-positions in both,
@@ -116,7 +116,7 @@ since $k'<Q$. A pair $(l_0,r),(l_0+1,r)$ of (4) is replaced by $(m_2,r),(l_0+1,r
 
 \begin{proof}[Proof of Theorem \ref{main}]
 If $a$ or $b$ is $0$, use Lemma \ref{witte}. Let $S=S^{-1}$ generate $G$ and let $T_0\subseteq S$ be an irredundant generating set. If for some $\ell\in\{p,q\}$ there is a homomorphism $G\to\Z_\ell$ with values $\pm1$ on $T_0$, use Corollary \ref{signs} ($t=2$). Suppose
-\begin{equation}\label{star}\text{there is none, also after replacing elements of $T_0$ by their inverses.}\end{equation}
+\begin{equation}\label{star}\text{there is no such homomorphism, for $\ell=p$ and for $\ell=q$.}\end{equation}
 
 \emph{Two blocks.} Call $s\in T_0$ an $\ell$-coloop if its image in $V_\ell=V_\ell(G)$ is not in the span of the images of $T_0\setminus\{s\}$. As $T_0$ is irredundant, every $s$ is a $p$-coloop or a $q$-coloop. Let $T$ be the set of the $p$-coloops, $B=T_0\setminus T$, a set of $q$-coloops. Both are not empty: otherwise the image of $T_0$ would be a basis of $V_q$ or of $V_p$, against \eqref{star}. $V_p=\gen T\oplus\gen B$ with $T$ independent, $V_q=\gen B\oplus\gen T$ with $B$ independent. The differences of elements of $B$ span $\gen B$ in $V_p$: otherwise a linear form is $1$ on
 the images of $B$, and with $1$ on $T$ it gives a homomorphism against \eqref{star}. In the same way the differences of $T$ span $\gen T$ in $V_q$.
