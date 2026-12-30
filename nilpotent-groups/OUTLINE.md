@@ -1,6 +1,6 @@
 # Statement and proof outline (plain text)
 
-This page is a plain-text version of `proof/main.pdf` and `proof/odd-primes.pdf` for readers, search engines and AI agents. It is an outline. The proofs are in the PDFs. Status: found and written by an AI system, not reviewed by a mathematician, not formalized.
+This page (in the folder `nilpotent-groups/`) is a plain-text version of `proof/main.pdf` and `proof/odd-primes.pdf` for readers, search engines and AI agents. It is an outline. The proofs are in the PDFs. Status: found and written by an AI system, not reviewed by a mathematician, not formalized.
 
 ## Statements
 
@@ -12,13 +12,13 @@ Theorem 2. The same holds if for every g in G the group [N(g),G] is abelian, N(g
 
 Theorem 3. The same holds for nilpotent groups of order 2^a p^b, p an odd prime, of any class.
 
-Theorem 4. The same holds for nilpotent groups of order p^a q^b, p and q odd primes, of any class.
+Theorem 4. The same holds for nilpotent groups of order p^a q^b, p and q different odd primes, of any class.
 
 Theorem 5. If every prime divisor of the order of a nilpotent group G is larger than the number of these primes, and a generating set T lies in one coset of a proper normal subgroup, then the Cayley digraph of G on T has a directed Hamiltonian circuit.
 
 ## Outline for Theorems 1 and 2
 
-1. Induction on |G|. If no prime >= 5 divides |G|, use Theorem 3 with p = 3. Let r >= 5 be a prime divisor of |G| and S_0 an irredundant generating set inside S. If every element of S_0 is an r-element or has order prime to r, the Cayley graph is a Cartesian product of two smaller ones. Otherwise some s in S_0 has an order divisible by r and by another prime.
+1. Induction on |G|. If |G| is a prime power, use the theorem of Witte (1986) for p-groups. If no prime >= 5 divides |G|, use Theorem 3 with p = 3. Otherwise let r >= 5 be a prime divisor of |G| and S_0 an irredundant generating set inside S. If every element of S_0 is an r-element or has order prime to r, the Cayley graph is a Cartesian product of two smaller ones. Otherwise some s in S_0 has an order divisible by r and by another prime.
 
 2. Let N be the normal closure of s and L = [N,G]. L is abelian. s is central modulo L. Let a be the order of s modulo L and n = |G/N|. The *Step Theorem* says: if L is abelian, a is not a prime power and is divisible by a prime >= 5, and Cay(G/N; S_0 - {s}) has a Hamiltonian cycle (or n <= 2), then Cay(G; S_0) has a Hamiltonian cycle.
 
@@ -40,4 +40,4 @@ Theorem 5. If every prime divisor of the order of a nilpotent group G is larger 
 
 ## Outline for Theorems 3, 4, 5
 
-The method is that of Witte's theorem for p-groups. A track over a subgroup K is a Hamiltonian cycle of the coset graph of K in which several labels may be allowed in each step. Going from K to a normal subgroup H of K keeps the freedom in some steps and uses the freedom in the others to make the product generate K/H. For two primes one has to do both primes together, and explicit cycles are needed in the first quotient: tori C_p x C_q for two odd primes, dihedral groups times a cyclic group of odd order for 2 and p.
+The method is that of Witte's theorem for p-groups. A track over a subgroup K is a Hamiltonian cycle of the coset graph of K in which several labels may be allowed in each step. Going from K to a normal subgroup H of K keeps the freedom in some steps and uses the freedom in the others to make the product generate K/H. For two primes one has to do both primes together, and explicit cycles are needed in the first quotient: tori C_p x C_q for two different odd primes, dihedral groups times a cyclic group of odd order for 2 and p.
