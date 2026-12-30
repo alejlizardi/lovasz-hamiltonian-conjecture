@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It was found and written by an AI system and has not been reviewed by a mathematician."
+title: "Hamiltonian cycles in Cayley graphs of nilpotent groups with abelian commutator subgroup"
+type: software
+authors:
+  - alias: alejlizardi
+version: "1.0"
+abstract: >-
+  A proof that every connected Cayley graph of a finite nilpotent group with
+  abelian commutator subgroup and at least three elements has a Hamiltonian
+  cycle; in particular this holds for nilpotency class at most 3. Also for
+  nilpotent groups of any class whose order has at most two prime divisors. A
+  case of the Lovasz conjecture on vertex-transitive graphs. Found and written
+  by an AI system, not reviewed by a mathematician, not formalized.
+keywords:
+  - Lovasz conjecture
+  - Hamiltonian cycle
+  - hamiltonian cycle
+  - Cayley graph
+  - vertex-transitive graph
+  - nilpotent group
+  - metabelian group
+  - abelian commutator subgroup
+  - p-group
