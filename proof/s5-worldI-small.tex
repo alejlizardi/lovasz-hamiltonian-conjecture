@@ -1,0 +1,118 @@
+\section{World I with at most two primes: from \texorpdfstring{$L$ to $K_1$}{L to K\_1}}\label{sec:small}
+In this section and the next one $|P|\le2$, $n\ge3$, and we are in World I. $a\ge10$ is divisible by a prime $\ge5$ and is not a prime power. Two consequences are used all the time: for $p\in P$
+\begin{equation}\label{eq:a}
+ a_p\le a/2;\qquad\text{if }P=\{p,q\}\text{ and }a=a_pa_q,\text{ then }\max(a_p,a_q)\ge5 .
+\end{equation}
+
+\subsection{The choice of \texorpdfstring{$e_1$}{e\_1}}\label{sec:e1}
+If $(K_e)_2$ is not cyclic for some label $e$ and $2\in P$, let $e_1$ have such a label. Otherwise $e_1$ has a label with $(K_e)_p$ not cyclic for some odd $p\in P$; then all $(K_e)_2$ are cyclic. The path $\mathcal T$ is $W$ from such an edge on, without its last edge (Lemma \ref{lem:span}). Let
+\[\Nc=\{p\in P:(K_1)_p\text{ not cyclic}\}\ne\emptyset,\qquad\Cc=\{p\in P:(K_1)_p\text{ cyclic},\neq0\}.\]
+Since $|P|\le2$, $|\Cc|\le1$, and if $\Cc\neq\emptyset$ then $\Nc$ has one element. If $\Cc=\{2\}$, all $(K_e)_2$ are cyclic, so Section \ref{sec:parity} applies, and $k_2(j)\le1$ for all $j\geq 2$.
+
+For a level $j\ge2$ let $A=A_j=\{p\in P:k_p(j)\ge2\}$ and $k=\max_pk_p(j)$. We suppose $L\ne K_1$ in this section and use layout A (Section \ref{sec:layoutA}), with one exception:
+
+\emph{Exception.} If $\Cc=\{\ell\}$ with $\ell$ odd and $A_j=\emptyset$ for all $j\ge2$, we use other layouts, see Section \ref{sec:prot}.
+
+\subsection{A level \texorpdfstring{$j<j_1$}{j<j1}}\label{sec:two}
+\begin{proposition}\label{prop:level}
+Let $2\le j<j_1$ be active, and let $c\ge2$ copies be clean. Suppose one of the following:
+\begin{enumerate}[label=(\Roman*)]
+\item (poor) no level above $j$ has $A\ne\emptyset$, and $\omega\ge a-4$; or $|A|\leq1$, the parity of the number of pairs is not prescribed, and $\omega\geq a-6$;
+\item (rich) $c\ge4$, or $c=3$ and $|A|\leq1$; and $\omega\ge\max(4,\frac a2-1)$.
+\end{enumerate}
+Then we reach a Hamiltonian cycle of $K_{j-1}\backslash G$ with at least $2$ clean copies, and with at least $4$ if $A\neq\emptyset$ or $c\ge4$. If $2\in\Cc$ and $j=\sigma(2)$, then the condition of Lemma \ref{lem:par} (4) can be satisfied.
+\end{proposition}
+``The parity of the number $m$ of pairs is prescribed'' refers to $j=\sigma(2)$, $2\in\Cc$, in the cases (i) and (iii) of Lemma \ref{lem:par} (4). Then $2\notin A$, so $|A|\le1$.
+\begin{proof}
+For $p\in A$ let $\Phi_p:K_j\to\Z/p$ kill $K_{j-1}$ and $\mu_1,\dots,\mu_{k_p-1}$, $k_p=k_p(j)$, $\Phi_p(\mu_{k_p})=1$. So by \ref{M1}
+\begin{equation}\label{eq:Phi}
+\Phi_p(\mu_x)=\bino{x-1}{k_p-1},\qquad\Phi_p(\mu_0)=(-1)^{k_p-1}=:\eta_p .
+\end{equation}
+
+\case{$k\le1$.} In one clean copy $R(2)$, and also $P(4)$ if the parity has to be changed. Clean afterwards: $(c-1)\nu$, which is $\ge2$, and $\ge4$ if $c\ge4$ (and also if $c=3$).
+
+\case{$k=2$.} We need $E_p(\pi)\ne1$ for $p\in A$ before the ring; $E_p=\Phi_p$. A pair $P(x)$ changes $E_p(\pi)$ by $-(x-1)$, $M(x)$ by $-x$.
+
+\emph{(I)} All is done in one clean copy, first the pairs, then $R(2)$. If the parity is not prescribed: $|A|=1$: no pair or $P(4)$, if $p\ne3$; no pair or $P(5)$, if $p=3$. $|A|=2$: no pair or one of $P(4),P(5),P(6)$, shifts $0,3,4,5$. $A=\{2,q\}$: the condition at $2$ allows the shifts $\{0,4\}$ or $\{3,5\}$; the two numbers are different modulo $q$, so one of them is right. $A$ odd: each prime excludes at most one of the three consecutive numbers $3,4,5$. If the parity is prescribed,
+$A=\{p\}$ with $p$ odd: $m$ even: no pair, or $P(4)$ and $P(6)$, shift $8\not\equiv0$; $m$ odd: $P(4)$ or $P(5)$. The depth is at most $6\le a-4$. If only $\omega\ge a-6$ is known, the depth is $4$, or $5$ for $p=3$; in the latter case $a\geq15$.
+
+\emph{(II)} In one clean copy one operation, in another one $R(2)$. $|A|=2$: $M(x)$, $x\in\{0,1,2,3\}$ ($x=0$: nothing). For $A=\{2,q\}$ two of these $x$ are right at $2$, they differ by $2$, and one of them is right at $q$; for odd primes one of $0,1,2$ is right. $|A|=1$: $M(x)$, $x\in\{0,1\}$, or, if an odd number of pairs is prescribed, $P(2)$ or $P(3)$. Depth $\leq3$.
+
+Clean copies: in (I) $(c-1)\nu$, in (II) $(c-2)\nu$, and $\nu\ge4$ since the rank is $2$ at some prime. So at least $4$.
+
+\case{$k\ge3$.} \emph{The forced way.} For $r=k,k-1,\dots,3$: if $r<k$, make $P(r)$ in a clean copy that was not used before; then lift, at all $p$ with $k_p\ge r$ at the same time, from the residues $\{1,\dots,r\}$ to $\{1,\dots,r-1\}$; the primes with $k_p<r$ stay full. $E^j_r$ is closed at that moment. Let $D$ be the functional at $p$ that kills $K_{j-1}$, $\mu_1,\dots,\mu_{r-1}$, $D(\mu_r)=1$. If $k_p>r$, then $D(\pi)=0$ before
+$P(r)$ by \ref{M2}, and $D(\pi)=-1$ after it. So the lift is possible at $p$. If $k_p=r$, the lift is possible if and only if $D(\pi)\ne0$ at this moment. Finally all $p\in A$ have the basis $\mu_1,\mu_2$; then $R(2)$ in a clean copy. $E_p(\pi)=0$ if $k_p\ge3$, by \ref{M2}; if $k_p=2$, we need $E_p(\pi)\neq1$.
+For each $p\in A$ the indices of the lifts made before the decisive moment are prime to $p$, and the pairs made before it are known. So \emph{there is a class $c_p\in\Z/p$ such that the forced way works if $\Phi_p(\pi)\ne c_p$ for all $p\in A$ at the beginning.}
+
+\emph{Meeting the conditions.} $M(1)$ changes $\Phi_p(\pi)$ by $\Phi_p(\mu_0-\mu_1)=\eta_p=\pm1$, for all $p\in A$.
+
+(II) Make $M(1)$ in $\kappa$ clean copies, $0\le\kappa\le\kappa_0$, with $\kappa_0=1$ if $|A|=1$, $\kappa_0=3$ if $A=\{2,q\}$, $\kappa_0=2$ if $A$ consists of two odd primes: each $p$ excludes one class of $\kappa$ modulo $p$, and $J(A)\le\kappa_0$. If the parity of the number of pairs is prescribed ($|A|=1$, $A=\{p\}$) and wrong [the forced way contains $k-3$ pairs], make $P(2)$ in one more clean copy; $\Phi_p(\mu_2)=0$.
+
+(I), $|A|=1$, $A=\{p\}$: in one clean copy nothing or $M(1)$, if the parity is right or not prescribed. Otherwise $P(2)$ or $P(k)$, which change $\Phi_p(\pi)$ by $0$, resp.\ $-1$. Depth $\le k\le a/2$; and $\leq k-1$ if the parity is not prescribed.
+
+(I), $|A|=2$: $2\in A$ or $2\notin P$, so the parity is not prescribed. Let $p_1$ be the prime in $A$ with the larger $a_{p}$, $p_2$ the other one. In one clean copy: $M(1)$ if $\Phi_{p_1}(\pi)=c_{p_1}$; then, if the condition at $p_2$ is not satisfied, also $P(y)$ with $y=1+ia_{p_1}$, $1\le i\le k_{p_2}-1$, $\Phi_{p_2}(\mu_y)\ne0$. Here $\Phi_{p_1}(\mu_y)=\Phi_{p_1}(\mu_1)=0$. Such an $i$ exists: the values at $p_2$ of $\mu_{1+ia_{p_1}}$, $0\le i\le k_{p_2}-1$, form a basis modulo $p_2$, since
+$\sigma^{a_{p_1}}-1$ is $T$ times a unit of $\F_{p_2}[T]/(T^{k_{p_2}})$; and $\Phi_{p_2}(\mu_1)=0$. The depth is $y\le1+(a_{p_2}-1)a_{p_1}$. If $a=a_{p_1}a_{p_2}$, this is $1+a-a_{p_1}\le a-4$ by \eqref{eq:a}; otherwise $a_{p_1}a_{p_2}\le a/2$ and $1+a/2\leq a-4$.
+
+\emph{Copies.} After these first operations at least one clean copy is left [(I): $c-1\ge1$. (II): $c-\kappa_0\geq1$, resp.\ $c-2\ge1$ if $|A|=1$]. The next lift gives at least $2$. Each pair of the forced way uses one copy and is followed by a lift: $(2-1)\cdot2=2$. The ring uses one copy, and $\nu\ge4$ for the last step. So at least $4$ copies are clean at the end. \emph{Depth} of the forced way: $\le k-1\le\frac a2-1$.
+\end{proof}
+
+\subsection{The first step}\label{sec:first}
+\begin{proposition}\label{prop:first}
+Let $j=j_1$. Suppose that either $2\notin\Cc$ or $\sigma(2)\le j_1$ or $\sigma(2)=\infty$. With layout A and a suitable $d$ we reach a Hamiltonian cycle of $K_{j-1}\backslash G$ with at least $2$ clean copies, and with at least $4$ if $A\ne\emptyset$; if $j=\sigma(2)$, the condition of Lemma \ref{lem:par} (4) is satisfied. $d$ is
+\begin{center}\begin{tabular}{ll}
+$2$ or $4$ & if $A=\emptyset$; $4$ only if $j=\sigma(2)$ and one pair is needed,\\
+$2$, $4$ or $5$ & if $k=2$; $5$ only if $3\in A\subseteq\{2,3\}$,\\
+$4$ or $6$ & if $k\ge3$; $6$ only if $3$ is the prime in $\{p:k_p(j)\ge3\}$ with the largest $a_p$, and $k_3(j)=3$.
+\end{tabular}\end{center}
+\end{proposition}
+Which operations are made depends on $\pi$ modulo $K_{j-1}$ and on $f_2(\pi)$. The gaps of the $e_i$, $i<j$, influence $\pi$ only by elements of $K_{j-1}$ on which $f_2$ is constant if $j\leq\sigma(2)$, so $d$ can be fixed afterwards.
+\begin{proof}
+In $X$ all squares are closed, and pairs are made in the near form. The gap of $e_{j-1}$ is at the distance $a-1$; in copies, after the first lift, pairs $P(x)$ can be made in the far form with $d+2\le x\le a-2$ [$b_{j-2}$ has its gap at $d<x-1$]. Such ``deep'' operations spoil one copy.
+
+\case{$A=\emptyset$.} $R(2)$, and also $P(4)$ if the parity is prescribed and wrong. All $\nu\ge2$ copies are clean.
+
+\case{$k=2$.} If $R(2)$ alone satisfies all conditions [$E_p(\pi)\ne1$ for $p\in A$, and the parity], make it; $d=2$. Otherwise, if $A=\{2\}$ (then $2\notin\Cc$), $E_2(\pi)=1$, and $P(4)$ and $R(2)$ are right; $d=4$. Otherwise let $q\in A$ be odd, and $q\ne3$ unless $A\setminus\{2\}=\{3\}$. In one copy of $X$ we make $R(2)$ and, if $E_q(\pi)=1$, also $P(4)$ ($q\neq3$), resp.\ $P(5)$ ($q=3$). So $E_q(\beta)\ne0$. If now the conditions at the other prime [$E_{p}(\beta)\ne0$ for $p\in A\setminus\{q\}$, or the
+parity] are satisfied, too, we go to $K_{j-1}$. If not, we use Lemma \ref{lem:keep} and lift at $q$, keeping the ring; then in one other copy one pair $P(x)$, $x\ge d+2$ the least number with $x\equiv1$ modulo $a_q$, $x\not\equiv1$ modulo $p$ for the other prime $p\in A$, if there is one. This changes $E_{p}(\beta'')$ by $-(x-1)\neq0$, resp.\ the parity. Then the step to $K_{j-1}$. [$x=1+a_q$ if $a_q\ge5$, since $d=5$ only for $q=3$, and $a_q\geq9$ then. If $a_q=3$, then $q=3$ and $2\in P$, because a second condition is present only if $2\in P$ or $|A|=2$; so $a\ge30$, and $x\le10$. Always $x\le a-2$.]
+
+Clean copies: all that is done in $X$ lies at distances $\le d$, so without the kept ring all $|K_j/K_{j-1}|\ge4$ copies are clean; with it, one of $\nu\ge q$ copies is used for the pair, and at least $(\nu-1)|H''/K_{j-1}|\ge(q-1)q\ge6$ are clean at the end.
+
+\case{$k\ge3$.} Let $A^3=\{p:k_p\ge3\}$, $p_0$ the prime in $A^3$ with the largest $a_p$, $k_0=k_{p_0}$. If $k_0\ge4$, let $R=\{5-k_0,\dots,3\}$ and $d=4$; $R$ contains $1,2$, and the functional $D$ at $p_0$ that kills $K_{j-1}$ and $\mu_x$, $x\in R$, has $D(\mu_4)\ne0$. If $k_0=3$, let $R=\{1,2\}$; $D(\mu_x)=\mathrm{const}\cdot\bino{x-1}2$, so $D(\mu_4)=3\,$const$\,\ne0$ for $p_0\ne3$, $d=4$, and
+$D(\mu_6)=10\,$const$\,\neq0$ for $p_0=3$, $d=6$. If $D(\pi)=0$, make $P(d)$ in $X$. Lift at $p_0$ to the residues $R$. Now there are at least $p_0\ge2$ clean copies. All later functionals at $p_0$ vanish on $\pi$ after each lift at $p_0$, by \ref{M2}. We go on with single copies; the gap $0$ and the distances $1,2$ are free in all of them.
+
+\step{Reduction at $p_0$ to $\{1,2\}$ ($k_0\ge4$).} Remove the residues $3$, then $5-k_0,\dots,0$, one after the other: before the lift that removes $\varrho$, make in a new copy an operation that changes the functional which kills the other residues. For $\varrho=3$: $P(a_{p_0}+3)$. For $\varrho<0$: $P(a_{p_0}+\varrho)$, or $P(a_{p_0}+5)$ if $a_{p_0}+\varrho=5$. For $\varrho=0$: $M(1)$ (the squares $0$ and $1$ are closed). \emph{Columns}: they must be $\ge6$ and $\le a-2$. $a\ge2a_{p_0}$. $a_{p_0}+3\le a-2$ if
+$a_{p_0}\ge5$, and $7\leq a-2$ if $a_{p_0}=4$. $a_{p_0}+\varrho\ge5$, as $k_0\le a_{p_0}$; if it is $5$ with $\varrho<0$, then $a_{p_0}\ge7$ and $a_{p_0}+5\le a-2$.
+
+\step{The other prime $q\in A^3$}, if there is one; $a_q<a_{p_0}$. At first $q$ is full. Remove the residues $k_q,k_q-1,\dots,3$ from $\{1,\dots,k_q\}$ in this order. For each, if necessary, make in a new copy $P(x)$, $x=1+ia_{p_0}$ with $x\equiv\varrho$ modulo $a_q$, $1\le i\le a_q-1$; this exists, since $\varrho\not\equiv1$. The square is closed ($x\equiv1$ at $p_0$), and the functional $E_{p_0}$ is not changed, as $E_{p_0}(\mu_1)=0$. $x\le1+a-a_{p_0}\le a-2$. $x\ge d+2$: if $d=4$ and $a_{p_0}\ge5$, $1+a_{p_0}\ge6$; if
+$a_{p_0}=4$, then $a_q=3$, $\varrho=3$, $x=9$; if $d=6$, then $a_{p_0}\geq9$, because $a_q\ge3$ and $a_q\geq4$ for $q=2$.
+
+\step{End of the step.} Now $E_p(\pi)=0$ for $p\in A^3$. If there is a prime $q\in A\setminus A^3$ with $E_q(\pi)=1$, or if the parity is prescribed and wrong (only one of these can happen), make in one clean copy $P(x)$, $x=1+iQ$ with $Q=a_{p_0}$ [here $|A^3|=1$]: $i=1$ if $1+Q\ge d+2$; $i=2$, $x=9$, if $Q=4$; $i=3$, $x=10$, if $Q=3$. In the first case $E_q$ changes by $-iQ\ne0$ modulo $q$. $x\le a-2$, because $Q\le a/2$, and $a\ge15$ if $Q=3$, $a\geq20$ if $Q=4$. In the same copy $R(2)$, and the step to $K_{j-1}$. The rank
+of $H/K_{j-1}$ is $2$ at some prime, so $\nu\ge4$ and at least $4$ copies are clean.
+\end{proof}
+
+\subsection{The prime \texorpdfstring{$2$}{2} when \texorpdfstring{$\sigma(2)$}{sigma(2)} is not active, or larger than \texorpdfstring{$j_1$}{j1}}\label{sec:F}
+Let $2\in\Cc$ and $\sigma=\sigma(2)<\infty$. [This includes the situation of Proposition \ref{prop:II2} (b), where all ranks are $\le1$.] So $P=\{2,p\}$ with $p$ odd, $A_j\subseteq\{p\}$ for all $j$. If $\sigma\leq j_1$ is active, the condition of Lemma \ref{lem:par} (4) was satisfied at the level $\sigma$. The other cases are:
+
+\case{(F) $\sigma<j_1$, $K_\sigma=K_{\sigma-1}$.} On arrival in $K_\sigma\backslash G$ let $f_2(\pi)=0$. A pair for $e_\sigma,e_{\sigma-1}$ changes this (Lemma \ref{lem:par} (3)); all squares of the two edges are closed. If at least $3$ copies are clean, make $P(2)$ for the level $\sigma$ in one of them and give it up. (Below $\sigma$ the parity is not prescribed and $|A|\le1$, so Proposition \ref{prop:level} (II) applies with $c\geq3$; if $c=2$ is left, no level had $A\ne\emptyset$ and (I) applies.)
+
+Let only $2$ copies be clean. Then all steps so far had $A=\emptyset$, $d=2$, $\omega=a-4\ge6$. Let $j'<\sigma$ be the next active level $\ge2$, or $j'=1$ if there is none. The pair is made in the first copy that is used at the level $j'$, after the other operations there, and at the far end of the window of $e_{j'}$: if $\sigma-j'$ is odd, in the near form with $E^\sigma$, $E^{\sigma-1}$ at the distances $2,1$ from the gap of $e_\sigma$ (which is the far gap of the level $j'$); if $\sigma-j'$ is even, in the far form at the distances
+$\omega,\omega-1$ from the gap of $e_\sigma$. In both cases only $s$-edges at the distances $\omega-1,\omega$ from the gap of $e_{j'}$ are lost. The other operations in this copy at the level $j'$ are, by Proposition \ref{prop:level} (I) with $|A|\le1$ and without prescribed parity: $R(2)$ and possibly $P(4)$ or (for $p=3$, $a\ge30$) $P(5)$, or $M(1)$, or nothing. They use distances $<\omega-1$. \emph{They have to be chosen for the value of $\pi$ that includes the change made by this pair}; this change is known in advance. The other copy stays clean,
+so at least $2$ copies are clean after the next lift. If $j'=1$, both copies are straight for $e_1$ at the distances $1,\dots,\omega-2=a-6$, and this is enough in Section \ref{sec:level1}.
+
+\case{(G) $\sigma>j_1$.} Then $L_2=V$, $f_2$ is defined on $L$, all values of the $e_i$, $i\le j_1$, have $f_2=1$, and $K_j/K_{j-1}$ is a $p$-group for $2\leq j\le j_1$. By Lemma \ref{lem:par} (2) it is enough to reach $f_2(\pi)=1$ in $X$ or during the first step. Suppose $f_2(\pi)=0$ for the base cycle.
+
+\emph{$\sigma\ge j_1+3$:} make in $X$ a pair $P(2)$ for $e_\sigma,e_{\sigma-1}$. It does not touch the rows $b_0,\dots,b_{j_1}$.
+
+\emph{$\sigma=j_1+2$:} the gaps of $e_\sigma,e_{\sigma-1}$ are $0$ and $a-1$. Make in $X$ the pair $E^\sigma,E^{\sigma-1}$ at the columns $a-2,a-3$ (far form). On $b_0,\dots,b_{j_1}$ only the $s$-edge $a-3$ of $b_{j_1}$ is lost. In the first step the row $b_{j_1}$ is used at the distances $x$ of the pairs and near the gap only; as $A\subseteq\{p\}$ and no parity is prescribed, the proof of Proposition \ref{prop:first} uses $x\le6$, $a_p+3$, $a_p+\varrho$ ($\varrho<0$) and $a_p+5$. None of these is $a-3$: $a\ge10$; $a=a_p+6$ or $a=a_p+8$
+is impossible, since the odd number $a_p>1$ divides $a$ and $a\neq9$.
+
+\emph{$\sigma=j_1+1$, $k\le2$ at the level $j_1$:} replace the gaps $a-1$ of the $e_i$ with $i<j_1$ by $a-3$, and make in $X$ the pair $E^\sigma$, $E^{j_1}$ at the columns $a-3$, $a-2$ (near form, the gap of $e_\sigma$ is $a-1$). Now the far gap at the level $j_1$ is at the distance $a-3$. If $k\le1$, or $k=2$ and $E_p(\pi)\ne1$, make $R(2)$. If $k=2$ and $E_p(\pi)=1$, lift at once at $p$ to $K_{j_1-1}+\gen{\mu_1}$; after that $D(\pi)=0$ for the functional $D$ with $D(\mu_1)=1$ by \ref{M2}; make $P(1+a_p)$
+in one copy, $1+a_p\le a-4$ [$a_p=3$: $a\ge30$], and lift to $K_{j_1-1}$. In all cases $d=2$, and at least $3$ copies are clean, at least $6$ if $k=2$. The window is now $\omega=a-6\ge\max(4,\frac a2-1)$, so Proposition \ref{prop:level} (II) applies to the following levels.
+
+\emph{$\sigma=j_1+1$, $k=k_p(j_1)\ge3$:} replace the gaps $a-1$ of the $e_i$ with $i<j_1$ by $a-4$, take $d=0$, and make in $X$ the pair $E^\sigma$, $E^{j_1}$ at the columns $a-4$ and $u\in\{a-2,a-3\}$ (near form, at the distances $3$ and $1$ or $2$ from the gap $a-1$ of $e_\sigma$). It changes $f_2(\pi)$ to $1$ for both $u$. Let $R=\{r,\dots,r+k-2\}$ with
+\[ r=1\text{ if }k=3\text{ or }(k,p)=(4,3);\quad r=0\text{ if }k=4,\ p\neq3;\quad r=-1\text{ if }k=5;\quad r=-2\text{ if }k\geq6,\]
+and let $D$ kill $K_{j_1-1}$ and $\mu_x$, $x\in R$; $D(\mu_x)=\mathrm{const}\cdot\bino{x-r}{k-1}$. The values of $D(\pi)$ for the two $u$ differ by $\pm D(\mu_{-2}-\mu_{-3})=\pm\mathrm{const}\cdot\bino{-3-r}{k-2}$, and this is, up to sign, $\bino{k+1}3$, $\bino k2$, $k-1$, $1$ for $r=1,0,-1,-2$, that is $4$ or $10$, $6$, $4$, $1$ in the respective cases, which is $\neq0$ modulo $p$. So for one $u$ $D(\pi)\ne0$; lift at $p$ to the residues $R$. Then remove residues, with one operation in
+a new copy before each lift: first the negative ones, $\varrho$ by $P(a_p+\varrho)$, starting with the smallest; then from above, $\varrho\ge3$ by $P(\varrho)$, while $R$ has more than $3$ elements or does not contain $0$; and $0$ from $\{0,1,2\}$ by $M(1)$. At the end $R=\{1,2\}$; make $R(2)$. All distances are $\le a_p-1\le a-5$, and the far gap is at the distance $a-4$. At least $4$ copies are clean, $\omega=a-5$, and Proposition \ref{prop:level} (II) applies.
+
+\medskip
+\noindent\textbf{Summary.} \emph{In all cases (except the one of Section \ref{sec:prot}) we reach a Hamiltonian cycle of $K_1\backslash G$ with $f_2(\pi)=1$ if $2\in\Cc$, and with $c\ge2$ copies that are straight for $e_1$ at the distances $1,\dots,\omega_1$, $\omega_1\ge\max(4,\frac a2-1)$. $c\ge4$ if $2\notin\Cc$ and some $A_j\ne\emptyset$, $j\ge2$. If $\Cc=\emptyset$ and $c\le3$, then $\omega_1=a-4$.}
+[The windows: $a-2-d$ with $d\le4$; $d=5$ or $6$ only if $3\in P$, where $a\ge15$; $a-6$, $a-5$ in (F), (G). All these numbers are $\geq\max(4,\frac a2-1)$.]

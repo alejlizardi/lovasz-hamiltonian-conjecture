@@ -1,0 +1,125 @@
+\section{Results, conventions, and the induction}\label{sec:intro}
+
+\subsection{Results}
+All groups are finite. For a group $G$ and a generating set $S=S^{-1}$ with $1\notin S$, the \emph{Cayley graph} $\Cay(G,S)$ has the vertex set
+$G$ and the edges $g - gx$, $g\in G$, $x\in S$; it is connected. If $S$ is any subset of $G$, $\Cay(G;S)$ means $\Cay(G,(S\cup S^{-1})\setminus\{1\})$. A
+\emph{Hamiltonian cycle} is a cycle through all vertices; a cycle has at least three vertices.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite nilpotent group with $|G|\ge 3$ whose commutator subgroup $[G,G]$ is abelian. Then every connected Cayley graph of $G$
+has a Hamiltonian cycle.
+\end{theorem}
+
+\begin{corollary}\label{cor:class3}
+Every connected Cayley graph of a finite nilpotent group of nilpotency class at most $3$ and order at least $3$ has a Hamiltonian cycle.
+\end{corollary}
+\begin{proof}
+For the terms of the lower central series, $[\gamma_i(G),\gamma_j(G)]\le\gamma_{i+j}(G)$. So $[[G,G],[G,G]]\le\gamma_4(G)=1$.
+\end{proof}
+
+\begin{theorem}\label{thm:A}
+Theorem~\ref{thm:main} remains true if ``$[G,G]$ is abelian'' is replaced by the weaker condition
+\[ (\ast)\qquad\text{for every } g\in G \text{ the group } [\cl gG,G]\text{ is abelian,}\]
+where $\cl gG$ is the normal closure of $g$.
+\end{theorem}
+Condition $(\ast)$ can differ from ``$[G,G]$ abelian'' only through the Sylow $2$-subgroup; see Lemma~\ref{lem:cond}.
+
+\begin{theorem}\label{thm:2p}
+Let $p$ be an odd prime and $G$ a nilpotent group of order $2^\alpha p^\beta\ge 3$, of any nilpotency class. Then every connected Cayley graph
+of $G$ has a Hamiltonian cycle.
+\end{theorem}
+
+\subsection{Published theorems that are used}
+Three theorems are quoted. They are used in the form printed here and only where this is said.
+\begin{enumerate}[label=(W\arabic*)]
+\item\label{W} (Witte \cite{Witte86}, Theorem 6.1.) If $S$ generates a non-trivial group $G$ of prime-power order, the Cayley digraph with
+the arcs $g\to gs$, $s\in S$, has a directed Hamiltonian circuit. \emph{(So a connected Cayley graph of a $p$-group of order $\ge3$ has a
+Hamiltonian cycle. The paper was read for this statement. A proof is contained in Lemma~\ref{lem:witte}.)}
+\item\label{KW} (Keating and Witte \cite{KeatingWitte85}, Main Theorem.) If $[G,G]$ is cyclic of prime-power order, every connected Cayley graph
+of $G$ with at least three vertices has a Hamiltonian cycle. \emph{(Statement read in the paper, proof not checked. Used once, in the proof
+of Proposition~\ref{prop:two}, for groups with cyclic commutator subgroup of $2$-power order.)}
+\item\label{GM} (Ghaderpour and Morris \cite{GhaderpourMorris}.) If $G$ is nilpotent, $|G|\ge3$ and $[G,G]$ is cyclic, every connected Cayley graph
+of $G$ has a Hamiltonian cycle. \emph{(Only the abstract was read. Used only for groups with two generators, in
+Sections~\ref{sec:II1} and~\ref{sec:II-two}.)}
+\end{enumerate}
+For abelian groups of order at least $3$ the statement is classical (Chen and Quimpo \cite{ChenQuimpo}, not read by us). We do not need to
+quote it: for two generators it is contained in \ref{GM}, and otherwise the proofs below cover it.
+
+\subsection{Conventions}
+$[x,y]=xyx^{-1}y^{-1}$. A nilpotent group is the direct product of its Sylow subgroups $G_p$; for $g\in G$ let $g_p$ be its component in
+$G_p$. $\Phi(G)$ is the Frattini subgroup; $[G,G]\le\Phi(G)$ for nilpotent $G$. A generating set is \emph{irredundant} if no proper subset
+generates. If a subset $S_0\subseteq S$ generates $G$, a Hamiltonian cycle of $\Cay(G;S_0)$ is one of $\Cay(G,S)$. So we may always pass from $S$ to
+an irredundant generating set $S_0\subseteq S$.
+
+\begin{lemma}\label{lem:prod}
+If $G=A\times B$, $S_0\subseteq A\cup B$ generates $G$, and each of $\Cay(A;S_0\cap A)$, $\Cay(B;S_0\cap B)$ has a Hamiltonian cycle, then so has $\Cay(G;S_0)$.
+\end{lemma}
+\begin{proof}
+The graph contains the product of a cycle of length $a\ge3$ with a path $b_0,\dots,b_{n-1}$, $n\geq 3$. Start with the $n$ cycles $C\times\{b_i\}$. For $i=1,\dots,n-1$ join
+the $i$-th to the next one: remove the edge $x_i-x_i+1$ from both and add the two edges between the ends, with $x_i$ alternating between $0$ and
+$1$. Consecutive joinings use different edges of the common cycle, so at each step a cycle is joined to a new one.
+\end{proof}
+
+\subsection{The step theorem}
+\begin{theorem}\label{thm:step}
+Let $G$ be nilpotent, $S_0$ an irredundant generating set, $s\in S_0$, $N=\cl sG$, $L=[N,G]$, and $a$ the order of $s$ modulo $L$. Suppose that
+\begin{enumerate}[label=(\alph*)]
+\item $L$ is abelian;
+\item $a$ is not a prime power, and $a$ is divisible by a prime $\ge5$;
+\item if $|G/N|\ge3$, then $\Cay(G/N;S_0\setminus\{s\})$ has a Hamiltonian cycle (the images are meant).
+\end{enumerate}
+Then $\Cay(G;S_0)$ has a Hamiltonian cycle.
+\end{theorem}
+The proof fills Sections \ref{sec:graphs}--\ref{sec:many}. Theorem \ref{thm:2p} is proved in Section \ref{sec:2p}; that section does not depend on the
+others.
+
+\begin{lemma}\label{lem:sL}
+Let $G$ be nilpotent, $s\in G$, $N=\cl sG$, $L=[N,G]$, $a$ the order of $s$ modulo $L$.
+\begin{enumerate}[label=(\arabic*)]
+\item $N=\gen sL$, $L\le\Phi(G)$, and $s$ is central modulo $L$. A prime divides $a$ if and only if it divides the order of $s$.
+\item If a prime $p$ divides $|L|$, then $p$ divides $a$ and $|G/N|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $N/L$ is central in $G/L$ and generated by the conjugates of $s$, which are all equal to $s$ modulo $L$. The $p$-component of $L$ is $L_p=[N_p,G_p]$, $N_p=\cl{s_p}{G_p}$. If
+$s_p\in L_p$, then $N_p=[N_p,G_p]$, so $N_p=1$ and $s_p=1$. (2) If $L_p\ne1$, then $s_p\neq1$, so $p\mid a$ by (1). If $p\nmid|G/N|$, then $G_p=N_p=\gen{s_p}L_p$ with
+$L_p\le\Phi(G_p)$, so $G_p$ is cyclic and $L_p=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:A} from Theorems \ref{thm:2p} and \ref{thm:step}]
+Induction on $|G|$. Condition $(\ast)$ passes to quotients, since $[\cl{\bar g}{\bar G},\bar G]$ is the image of $[\cl gG,G]$. If $|G|$ has no prime
+divisor $\ge5$, or if $|G|$ is a prime power, use Theorem \ref{thm:2p} (with $p=3$) and \ref{W}. Let $r\ge5$ be a prime divisor of $|G|$, and let $|G|$ have
+another prime divisor. Let $S_0\subseteq S$ be an irredundant generating set.
+
+Suppose first that every element of $S_0$ is an $r$-element or has order prime to $r$. Then $G=G_r\times G_{r'}$ and $S_0\subseteq G_r\cup G_{r'}$. If $|G_{r'}|\ge3$, both
+factors are isomorphic to proper quotients of $G$ of order $\ge3$, so the induction hypothesis and Lemma \ref{lem:prod} apply. If $|G_{r'}|=2$, then $\Cay(G;S_0)$
+consists of two copies of a Hamiltonian graph joined by a perfect matching between corresponding vertices, and has a Hamiltonian cycle.
+
+Otherwise some $s\in S_0$ has an order divisible by $r$ and by another prime. With $N,L,a$ as in Theorem \ref{thm:step}, $L$ is abelian by $(\ast)$, and (b) holds by
+Lemma \ref{lem:sL} (1). (c) holds by induction. Theorem \ref{thm:step} gives the cycle.
+\end{proof}
+Theorem \ref{thm:main} is a special case, since $[\cl gG,G]\le[G,G]$.
+
+\begin{lemma}\label{lem:cond}
+$(\ast)$ holds for a nilpotent group if and only if it holds for each of its Sylow subgroups. For a $p$-group $Q$ with $p$ odd, $(\ast)$ holds if and only if
+$[Q,Q]$ is abelian. There is a $2$-group of class $4$ with $(\ast)$ whose commutator subgroup is not abelian.
+\end{lemma}
+\begin{proof}
+The first statement: $[\cl gG,G]=\prod_p[\cl{g_p}{G_p},G_p]$.
+
+\emph{$p$ odd.} Suppose $(\ast)$ and $Q''\ne1$, $Q'=[Q,Q]$. Dividing by a maximal subgroup of $Q''$ that is normal in $Q$ we may assume $|Q''|=p$; then $Q''$ is central. $B(u,v)=[u,v]$ is
+a bilinear alternating map $Q'\times Q'\to Q''$ (written additively), invariant under conjugation. Let $L_s=[\cl sQ,Q]$ and $f(s,x;t,y)=B([s,x],[t,y])$. By $(\ast)$ $f(s,x;s,y)=0$. We have
+$[st,x]=s[t,x]s^{-1}\cdot[s,x]$, and this and $[st,y]$ lie in $L_{st}$, so with $u^s:=sus^{-1}$
+\[0=B([t,x]^s,[t,y]^s)+B([t,x]^s,[s,y])+B([s,x],[t,y]^s)+B([s,x],[s,y]).\]
+The outer terms vanish. $[t,x]^s=[s,[t,x]]\,[t,x]$, and $[s,[t,x]]$ and $[s,y]$ lie in $L_s$; so the second term is $f(t,x;s,y)$, and the third is $f(s,x;t,y)$ in the same way.
+So $f$ changes its sign if the places 1 and 3 are interchanged; it also does for the places $1,2$ and for $3,4$, as $[x,s]=[s,x]^{-1}$. These transpositions generate the
+symmetric group of the four places, so a permutation of the places multiplies $f$ by its sign. Interchanging the pairs $(1,2)$ and $(3,4)$ is an even permutation, but $B$ is
+alternating. So $2f=0$ and $f=0$. As $Q'$ is generated by commutators, $B=0$, a contradiction.
+
+\emph{$p=2$.} Let $F$ be the free nilpotent group of class $4$ on four generators, $V=F/F'\cong\Z^4$, so $F'/\gamma_3(F)=\Lambda^2V$. The basic commutators $[[x_i,x_j],[x_k,x_l]]$ are part
+of a basis of the free abelian group $\gamma_4(F)$, so commutation induces an isomorphism $\Lambda^2(\Lambda^2V)\to F''$. The map $(u,w)\mapsto u\wedge w\in\Lambda^4V/2=\Z/2$ on $\Lambda^2V$ is bilinear, and
+$u\wedge u$ is even; so it is alternating and defines an epimorphism $\varphi:F''\to\Z/2$. In $\hat G=F/\ker\varphi$ the group $\hat G''$ has order $2$. For $s\in\hat G$ with image $\bar s\in V$
+every element of $L_s$ is, modulo $\gamma_3$, of the form $\bar s\wedge v$, and $[\gamma_3,\gamma_2]\le\gamma_5=1$; $(\bar s\wedge v)\wedge(\bar s\wedge v')=0$, so $L_s$ is abelian. $\hat G$ is a finitely
+generated nilpotent group, so it is residually finite. Take a finite quotient in which $\hat G''$ survives, and its Sylow $2$-subgroup. Its class is $4$, because class $\le3$ would
+give $Q''\le\gamma_4(Q)=1$.
+\end{proof}

@@ -1,0 +1,110 @@
+\section{Local operations and one step from \texorpdfstring{$K_j$ to $K_{j-1}$}{K\_j to K\_(j-1)}}\label{sec:steps}
+
+\subsection{Gaps, pairs, rings}\label{sec:ops}
+Let $\Gamma$ be a coherent Hamiltonian cycle of $H\backslash G$, and $e=(b,b')$ an edge of the tree. $E_g$ (a square of $e$) is a \emph{gap} of $e$ in the copy $c$ if in $\Gamma$ its label edges are present and its $s$-edges are not. Rows are \emph{straight} on a set of columns, in a given copy, if their $s$-edges there belong to $\Gamma$.
+Distances are counted from a gap in one of the two directions: the square at the distance $x$ is $E_{g+x}$ (or, for the other direction always, $E_{g-x}$), and $\mu_x$ denotes its value. All columns used at the same time lie in an interval of at most $a$ columns, so \eqref{eq:shift} can be used without going round.
+
+\emph{Order on $\Gamma$.} Let $E_0$ be a gap of $e$ and let $b,b'$ be straight at the distances $1,\dots,x$, where $\mu_1,\dots,\mu_{x}\in H$. Then $\Gamma$ contains the path
+\begin{equation}\label{eq:path}
+ b:\ x,\ x-1,\dots,1;\quad\text{the label edge of the gap};\quad b':\ 1,2,\dots,x
+\end{equation}
+(written as a sequence of $s$-edges). It lies in the copy $c$ on both rows, because $\mu_1,\dots,\mu_{x}\in H$. The gap itself need not be a closed square at this moment.
+
+\begin{lemma}\label{lem:ops}
+Let $2\le j$, $e_j=(b_{j-1},b_j)$, $e_{j-1}=(b_{j-2},b_{j-1})$, and $K_{j-1}\le H\le K_j$; so all squares of $e_{j-1}$ are closed. Distances are counted from a gap of $e_j$ in a copy $c$; $\lambda_y$ is the value of $E^{j-1}$ at the distance $y$ (from the gap of $e_j$). All statements are on one copy.
+\begin{enumerate}[label=(\alph*)]
+\item\label{op:R} (ring $R(x)$) If $\mu_{1},\dots,\mu_x\in H$, $x\geq 2$, and $b_{j-1},b_j$ are straight at $1,\dots,x$, switching $E^j_x$ gives two cycles: the \emph{ring} on the $s$-edges $1,\dots,x-1$ of $b_{j-1}$ and $b_j$, and one other cycle. For $x=2$ the ring has four points, and $E^j_2$ is a gap for the distances $>2$.
+\item\label{op:M} (gap move $M(x)$) If moreover $\mu_0\in H$, switching $E^j_0$ back and switching $E^j_x$ gives a Hamiltonian cycle; $E^j_x$ is a gap afterwards. Here $x\ge1$.
+\item\label{op:Pa} (pair $P(x)$, far form) If $\mu_x\in H$, $x\ge2$, $e_{j-1}$ has a gap at a distance $\gamma>x$, the rows $b_{j-2},b_{j-1}$ are straight from $x-1$ to $\gamma-1$, and the $s$-edge $x$ of $b_j$ is in $\Gamma$, then switching $E^{j-1}_{x-1}$ and $E^j_x$ gives a Hamiltonian cycle.
+\item\label{op:Pb} (pair $P(x)$, near form) If $K_{e_j}\le H$, $x\ge2$, $b_{j-1},b_j$ are straight at $1,\dots,x$ and the $s$-edge $x-1$ of $b_{j-2}$ is in $\Gamma$, then switching $E^j_x$ and $E^{j-1}_{x-1}$ gives a Hamiltonian cycle. Afterwards $E^j_x$ is a gap of $e_j$ for the distances $>x$. The same holds with $E^{j-1}_y$, $0<y<x$, in place of $E^{j-1}_{x-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{op:R} The squares $E_{x-1}$ and $E_x$ have the label edge at the column $x$ in common. Switching $E^j_x$ removes the two outermost $s$-edges of the path \eqref{eq:path}; its inner part, on the columns $1,\dots,x$, is closed by the label edge at the column $x$, and the rest of $\Gamma$ by the one at the column $x+1$.
+\ref{op:M} $\Gamma$ contains, on the other side of the gap, the label edge at the column $0$. $M(x)$ replaces the path \eqref{eq:path}, which turns from $b_{j-1}$ to $b_j$ at the column $1$, by the label edge at the column $x+1$, and it replaces the label edge at the column $0$ by the path along $b_{j-1}$ from the column $0$ to the column $x$, the label edge there, and back along $b_j$. So the cyclic order of everything else is unchanged.
+\ref{op:Pa} By \ref{op:R} for $e_{j-1}$, counted from its gap at $\gamma$, switching $E^{j-1}_{x-1}$ cuts off a ring on $b_{j-2},b_{j-1}$ that contains the $s$-edge $x$ of $b_{j-1}$. The $s$-edge $x$ of $b_j$ lies in the other cycle. So switching $E^j_x$ joins the two. \ref{op:Pb} Switching $E^j_x$ cuts off a ring that contains the $s$-edge $y$ of $b_{j-1}$ but not that of $b_{j-2}$; $E^{j-1}_y$ joins the two.
+\end{proof}
+
+\begin{remark}\label{rem:multi}
+(1) Several pairs in one copy: in the far form make them from the largest $x$ down; after $P(x')$ the square $E^{j-1}_{x'-1}$ plays the role of the gap at $\gamma$ for a pair $P(x)$ with $x\le x'-2$. In the near form make them from the smallest $x$ up. Then $M$ or $R(2)$ may follow, if it uses smaller distances only. Two squares of the same edge that are switched in one copy always differ
+by at least two columns. (2) If $j$ is replaced by a vertex of a tree, $e_{j-1}$ is replaced by a \emph{partner}: another edge at $v_j$ with a smaller number. (3) The lemma holds also if $\Gamma$ is a $2$-factor and all $s$-edges and gaps mentioned lie in one of its cycles; the other cycles do not change.
+\end{remark}
+
+\emph{Normalization.} At the level $j$, $\pi$ denotes $\eps(b_{j-1})$ times the sum of the products of all cycles. By Lemma \ref{lem:switch} and $\eps(b_{j-2})=-\eps(b_{j-1})$:
+\begin{equation}\label{eq:change}
+ M(x):\ \pi\mapsto\pi+\mu_0-\mu_x,\qquad P(x):\ \pi\mapsto\pi-\mu_x+\lambda_{x-1},\qquad R(x):\ \pi\mapsto\pi-\mu_x .
+\end{equation}
+The ring of $R(2)$ has the product $\alpha=\mu_1$ (switch $E_1$ in the ring: the four points are joined by a square of value $\mu_1$), the other cycle has $\beta=\pi-\mu_1-\mu_2$, both multiplied by $\eps(b_{j-1})$. For $j\ge2$ note $\lambda_y\in K_{j-1}$.
+
+\begin{definition}
+Fix a level $j$ and residues. For a set of primes $p$ and sets $R_p$ of consecutive integers with $|R_p|\le k_p(j)$ let $H(R)$ be the subgroup with $K_{j-1}\le H(R)\le K_j$ and $p$-part $(K_{j-1})_p+\gen{(\mu_x)_p:x\in R_p}$. If $H_p=(K_j)_p$, $p$ is called \emph{full}. By \ref{M1} $p$ is full if $|R_p|=k_p(j)$, and in general $(H(R)/K_{j-1})_p$ has rank $|R_p|$.
+$\mu_x$ lies in $H(R)$ if $x\in R_p+a_p\Z$ for each $p$ that is not full.
+\end{definition}
+
+\begin{lemma}[ring step]\label{lem:ring}
+Let $j\ge2$ and $H=H(R)$ such that for each $p\in P$ one of the following holds: $H_p=(K_{j-1})_p$; or $k_p(j)=1$ and $p$ is full; or $H_p$ has rank $2$ modulo $(K_{j-1})_p$ with the basis $\mu_1,\mu_2$. In the last case let $E_p:H\to\Z/p$ kill $K_{j-1}$ and $\mu_1$, $E_p(\mu_2)=1$. Let $\Gamma$ be a coherent Hamiltonian cycle of $H\backslash G$ with a
+copy in which $E^j_0$ is a gap, $b_{j-1},b_j$ are straight at $1,2$ and $b_{j-2}$ is straight at $1$. If
+\[E_p(\pi)\ne1\quad\text{for each $p$ of the last kind},\]
+then $R(2)$ in this copy, the lift to $K_{j-1}\backslash G$, and $J=\ell(\alpha)+\ell(\beta)-1$ switches of lifts of $E^{j-1}_1$ give a coherent Hamiltonian cycle of $K_{j-1}\backslash G$ with the normalized product
+\begin{equation}\label{eq:ringproduct}
+\nu(\alpha+\beta)+\Lambda,\qquad \nu=|H/K_{j-1}|,\quad\Lambda=\text{a sum of $J$ values of }e_{j-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\mu_1,\mu_2\in H$ in all cases. $\alpha=\mu_1$ and $\beta$ generate $H$ modulo $K_{j-1}$: where the rank is $1$, $\mu_1$ does, by \ref{M1}; where it is $2$, $E_p(\beta)=E_p(\pi)-1\neq0$. The square $E^{j-1}_1$ has its $s$-edge on $b_{j-1}$ in the ring, and that on $b_{j-2}$ in the other cycle. Use Lemma \ref{lem:tree}.
+\end{proof}
+\emph{Primes with $k_p(j)=1$ impose no condition.} This is what makes the method work.
+
+If $p$ is full and $k_p(j)=2$, \ref{M1} gives $E_p(\mu_x)=x-1$ for all $x$; so $P(x)$ changes $E_p(\pi)$ by $-(x-1)$ and $M(x)$ by $-x$.
+
+\begin{lemma}[kept ring]\label{lem:keep}
+Let $j\ge2$, $q\in P$ odd, $H=K_j$, $k_q(j)=2$, and $k_p(j)\le2$ for all $p$. Let a copy as in Lemma \ref{lem:ring} be given, make $R(2)$ there, and suppose $E_q(\beta)\ne0$. Let $H''$ be equal to $H$ at the primes $\neq q$ and $H''_q=(K_{j-1})_q+\gen{\mu_1}$, $\nu=|H/H''|$. Then $\nu-1$ switches of lifts of $E^{j-1}_1$ turn the preimage in $H''\backslash G$ into a $2$-factor
+with exactly two cycles: a ring with product $\mu_1$ over the given copy, and a cycle $\mathcal B''$ with product $\beta''=\nu\beta+(\nu-1)\mu_1+(\text{a sum of $\nu-1$ values of $e_{j-1}$})$. Pairs $P(x)$ with $x\equiv1$ modulo $a_q$ can be made on $\mathcal B''$ in other copies. If afterwards $E_p(\beta'')\neq0$ for all $p\ne q$ with $k_p(j)=2$, then a step as in Lemma \ref{lem:tree}, with
+$J=\ell(\mu_1)+\ell(\beta'')-1$ lifts of $E^{j-1}_1$, leads to a Hamiltonian cycle of $K_{j-1}\backslash G$.
+\end{lemma}
+\begin{proof}
+$E_q$ has the kernel $H''+qH$, so $\beta$ generates the cyclic $q$-group $H/H''$ and the second cycle has one lift with product $\nu\beta$. $\mu_1\in H''$, so the ring has $\nu$ lifts. Each lift of $E^{j-1}_1$ in the copy joins one of them to the lift of the second cycle. A square $E^j_x$ is closed modulo $H''$ if $x\equiv1$ modulo $a_q$. Finally $\mu_1$ generates $H''/K_{j-1}$ at $q$ and at the primes with $k_p(j)\leq1$, and $\mu_1,\beta''$
+generate it at the other ones.
+\end{proof}
+
+\subsection{The prime 2}\label{sec:parity}
+Suppose $2\in P$ and that $V:=(K_1)_2$ is cyclic and $\ne0$; $f_2:V\to\Z/2$ is the epimorphism. $G$ acts trivially on $V/2V$ where it is defined, so $f_2(m_1(x))=1$ for all $x$. \emph{Suppose moreover that $(K_{e})_2$ is cyclic for every edge $e$ of the path.} Then $(K_j)_2=\sum_{i\leq j}(K_{e_i})_2$. Let
+\[\sigma(2)=\min\{j\ge2:\ (K_j)_2\ne V\ \text{or}\ f_2(m_j(0))\neq1\},\qquad\sigma(2)=\infty\text{ if there is none.}\]
+Recall that $n$ is even. We want $f_2(\pi)=1$ in $K_1\backslash G$. By a \emph{base cycle} we mean a Hamiltonian cycle of $L\backslash G$ obtained from the $n$ rows (cycles of length $a$) by switching squares.
+
+\begin{lemma}\label{lem:par}
+(1) If $\sigma(2)=\infty$, every base cycle has $f_2(\pi)=1$. More generally, if $\ell\in P$, $L_\ell$ is cyclic, $f:L_\ell\to\Z/\ell$ is onto, all values have $f(m_i(x))=1$ and $n$ is even, the base cycle obtained by switching one square of each $e_i$ on a path has $f(\pi)=-1$.
+
+(2) Let $2\le j<\sigma(2)$, $K_{j-1}\leq H\leq K_j$. Pairs and gap moves at the level $j$ do not change $f_2(\pi)$; lifts and ring steps (with or without Lemma \ref{lem:keep}) keep $f_2(\pi)=1$.
+
+(3) Let $\sigma=\sigma(2)$ and $(K_\sigma)_2=V$. A pair for the edges $e_\sigma,e_{\sigma-1}$, made in $H\backslash G$ with $H_2=V$, changes $f_2(\pi)$ by $1$.
+
+(4) Let $j=\sigma(2)$ and $K_j\ne K_{j-1}$. The step from $K_j$ to $K_{j-1}$ may consist of lifts at odd primes and, at the end, one ring step (Lemma \ref{lem:ring}, or \ref{lem:keep}); let $m$ be the number of pairs made at this level. Then $k_2(j)\le1$, and $f_2(\pi)=1$ holds at the end in each of these cases, where $\pi_0$ is $\pi$ at the beginning:
+\begin{enumerate}[label=(\roman*)]
+\item $(K_j)_2=V$ and $f_2(\pi_0)+m=0$;
+\item $(K_j)_2\neq V$ is cyclic (no condition);
+\item $(K_j)_2$ is not cyclic, and $D_2(\pi_0)+m=1$, where $D_2:K_j\to\Z/2$ kills $K_{j-1}$ and $D_2(\mu_x)=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The row $b_i$ has the product $\eps(b_i)g_{b_i}s^ag_{b_i}^{-1}$, and $f(g l g^{-1})=f(l)$. $n$ is even and the signs alternate, so the rows contribute $0$. Switching one square of each $e_i$ contributes $-\sum_{i=1}^{n-1}(-1)^{i-1}=-1$. For $\ell=2$: any set of switches that leads from $n$ cycles to one has an odd number of elements, by Lemma \ref{lem:switch}.
+
+(2) $(K_j)_2=(K_{j-1})_2=V$, $f_2=1$ on all values involved. Pairs and gap moves involve two values. Indices of lifts are odd. In a ring step $\nu,\ell(\alpha),\ell(\beta)$ are odd, so $J$ is odd, and $f_2(\nu(\pi-\mu_2)+\Lambda)=1-1+1$. In Lemma \ref{lem:keep}, $f_2(\beta''+\mu_1)=f_2(\nu(\alpha+\beta))+(\nu-1)(\dots)=0$, and the last step adds an odd number $J$ of values.
+
+(3) $f_2(m_\sigma(x))=0$, because $(K_\sigma)_2=V$, and $f_2=1$ on the values of $e_{\sigma-1}$.
+
+(4) $(K_j)_2=V+(K_{e_j})_2$ and $(K_{e_j})_2$ is cyclic, so $k_2(j)\le1$; the values of $e_{j-1}$ have $f_2=1$. Odd indices do not matter modulo $2$. In (i) $\nu$ is odd, $f_2(\mu_x)=0$, each pair adds $1$, and $J$ is odd: $f_2=f_2(\pi_0)+m+1$. In (ii), $f_2(\nu x)=D_2(x)$ for $x\in H$ (both are $\ne0$ if and only if $x$ generates $H_2$). $\ell(\alpha)$ is odd, since $\mu_1$ generates $H/K_{j-1}$ at $2$, and
+$\ell(\beta)$ is odd if and only if $D_2(\beta)=1$. So at the end $f_2=D_2(\alpha+\beta)+J=1+D_2(\beta)+\ell(\beta)=1$. In (iii) $f_2(\nu x)=0$ by \ref{M2}, applied with $K_0=2V+(\text{odd part of }K_{j-1})$; so $f_2=J\equiv\ell(\beta)$, which is odd if and only if $D_2(\beta)=D_2(\pi_0)-m-2\ne0$. With Lemma \ref{lem:keep} ($q$ odd, $\nu_q:=|H/H''|$ odd): $D_2(\beta'')=D_2(\beta)$ plus the number of pairs made on $\mathcal B''$, and the values of $e_{j-1}$ used for the $\nu_q-1$ joins are even in number;
+so the same computations hold with $\alpha$ and $\beta''$.
+\end{proof}
+
+\subsection{Covering by residue classes}
+For a finite set $M$ of primes let $J(M)$ be the least $J$ such that, whenever one residue class modulo each $p\in M$ is given, each $J+1$ consecutive integers contain one outside all the classes. $J(\emptyset)=0$. Let $J_1(v)=\max J(M)$ over all sets $M$ of $v$ odd primes.
+\begin{lemma}\label{lem:J}
+$J_1(1)=1$, $J_1(2)=2$, $J_1(3)\le4$, $J_1(4)\le8$, $J_1(5)\le17$, and $J_1(v)\le(v+2)2^{v-1}$ for all $v$. If $2\in M$ and $|M|=v+1$, then $J(M)\le2J_1(v)+1$. In particular $J(\{2,q\})\leq3$. If $M\neq\emptyset$, $J(M)\le\frac12\prod_{p\in M}p$.
+\end{lemma}
+\begin{proof}
+Among $m$ consecutive integers a class modulo $p$ has at most $\lceil m/p\rceil$ members, and the $i$-th odd prime is at least $3,5,7,11,13$. $m=2$: $1<2$. $m=3$: $1+1<3$. $m=5$: $2+1+1<5$. $m=9$: $3+2+2+1<9$. $m=18$: $6+4+3+2+2<18$. In general, by inclusion and exclusion, at least $m\prod(1-\frac1{p_i})-(2^v-1)$ of $m$ consecutive integers are outside, and
+$\prod(1-\frac1{p_i})\ge\prod_{i=1}^v(1-\frac1{i+2})=\frac2{v+2}$. For $m=(v+2)2^{v-1}+1$ this is positive. With $2\in M$: among $2J_1(v)+2$ consecutive integers $J_1(v)+1$ have the right parity, and they form an arithmetic progression with difference $2$, a unit modulo the odd primes. The last claim: $1\le\frac32$, $2\le\frac{15}2$, $4\le\frac{105}2$, and so on: $(v+2)2^{v-1}$
+grows by a factor less than $3$ if $v$ grows by $1$. With $2$: $1\le1$, $3\le3$, $5\le15$, $9\le105$, etc.
+\end{proof}

@@ -1,0 +1,136 @@
+\section{World II: all \texorpdfstring{$(K_e)_p$}{(K\_e)\_p} are cyclic}\label{sec:II}
+We prove Theorem \ref{thm:step} in several cases. If $L=0$, $s$ is central, $G=N$ is cyclic if $n=1$, and for $n\ge2$ the base cycle on a path of $\Cay(G/N;S_0\setminus\{s\})$ is a Hamiltonian cycle of $G$ [$a\ge10$ columns; switch one square of each $e_i$, for consecutive edges at the columns $0$ and $2$].
+Let $L\ne0$. Then $n\ge2$ by Lemma \ref{lem:sL}, and $n=2$ only if $P=\{2\}$. The case $n=2$ is treated in Section \ref{sec:n2}. \emph{From now on $n\ge3$}, and $W$ is a Hamiltonian cycle of $\Cay(G/N;S_0\setminus\{s\})$. $\mathcal T$ is a path in $W$ (with one edge left out), unless something else is said. The first row can be any row, and both directions can be chosen.
+
+\emph{World I}: for some $p\in P$ and some label the group $(K_e)_p$ is not cyclic. \emph{World II}: there is no such $p$ and label. In this section we are in World II. Then $k_p(j)\le1$ for all $p$ and $j$, all $\mu_x$ of one level agree modulo $pK_{e_j}$, and all squares of $e_j$ are closed in $H\backslash G$ if $K_{e_j}\le H$.
+
+\subsection{Layout A}\label{sec:layoutA}
+Let $L\ne K_1$ and let $j_1$ be the largest $j$ with $K_j\ne K_{j-1}$; $j_1\ge2$. A level $j$ is \emph{active} if $K_j\ne K_{j-1}$. The \emph{first step} is the one from $L=K_{j_1}$ to $K_{j_1-1}$; it starts in $X=L\backslash G$, where there is only one copy. The base cycle of \emph{layout A with depth $d$} has one switched square, the gap $g_i$ (a column), on each $e_i$:
+\begin{equation}\label{eq:layoutA}
+g_{i}=a-1\ (i\not\equiv j_1),\qquad g_i=0\ (i\ge j_1,\ i\equiv j_1),\qquad g_i=d\ (i<j_1,\ i\equiv j_1)\qquad\text{modulo }2.
+\end{equation}
+Neighbouring edges have different gaps that are not adjacent, except that the columns $a-1$ and $0$ are neighbours; this does no harm, as squares of different edges have no label edge in common, and the $s$-edges $a-1$ and $0$ are different. So this is a coherent Hamiltonian cycle of $X$. All that is done in $X$, or in the same way in all copies, uses distances $\le d$ from the gap of $e_{j_1}$ on $b_{j_1-1},b_{j_1}$, and distances $\le d-1$ on $b_{j_1-2}$. Afterwards
+the rows $b_0,\dots,b_{j_1-1}$ are straight on the columns $d+1,\dots,a-2$ in all copies. For $1\le j<j_1$ let
+\[\omega=a-2-d .\]
+Distances at the level $j$ are counted from the gap of $e_j$ towards the gap of $e_{j\pm1}$ (one is at $d$, the other at $a-1$): $1,\dots,\omega$ are the straight columns, and the gap of $e_{j-1}$ is at the distance $\omega+1$. A copy (at the level $j$; an element of $L/K_j$) is \emph{clean} if these columns are straight on $b_0,\dots,b_j$, and the gaps are there. In a clean copy we can use
+$P(x)$, $2\le x\le\omega$, in the far form, $M(x)$ and $R(x)$, $x\le\omega$. An operation spoils only the copy in which it is made. So if $c$ copies are clean and $u$ of them are used before a lift of index $\nu$, there are $(c-u)\nu$ clean copies after it.
+
+\subsection{One prime}\label{sec:II1}
+\begin{proposition}\label{prop:II1}
+Theorem \ref{thm:step} holds if $P=\{p\}$ in World II.
+\end{proposition}
+\begin{proof}
+At a vertex $b$ of $W$ let $e^-$, $e^+$ be the two edges of $W$, both directed along $W$, and form the values with representatives $g_{b^-}$, $g_b=g_{b^-}\tau$. We say that there is \emph{no change} at $b$ if $K_{e^-}=K_{e^+}$ and the values of $e^-,e^+$ agree modulo $pK_{e^-}$. This does not depend on the representatives or on the direction of $W$.
+
+\emph{(1) There is a change at some $b$.} Let the path start with these two edges, $b_1=b$, in the order for which $K_1=K_{e_1}$ is not properly contained in $K_{e_2}$. Then $K_1\neq0$. Let $f:K_1\to\Z/p$ be onto with $f(m_1(x))=1$. Either $K_2=K_1$ and $\varphi:=f(m_2(x))\ne1$, or $K_{e_1},K_{e_2}$ are not comparable and $K_2$ is not cyclic.
+
+If $L\ne K_2$, use layout A with $d=2$: at each active level $j\ge3$ make $R(2)$ in $X$, resp.\ in a clean copy, and go to $K_{j-1}$ by Lemma \ref{lem:ring}; there is no condition. The number $c$ of clean copies is $\ge2$ after the first step and stays $\ge2$, as $(c-1)\nu\ge2$. If $L=K_2$ we work in $X$.
+
+If $K_2=K_1$ and $f(\pi)=0$, make $P(2)$ at the level $2$: $f(\pi)$ changes by $1-\varphi\ne0$. So $\pi$ generates $K_1$; lift to $G$. If $K_2$ is not cyclic, let $D:K_2\to\Z/p$ kill $K_1$, $D(\mu_x)=1$. Make $R(2)$ and, if $D(\pi)=2$, also $P(4)$ in the same copy; so $D(\beta)\ne0$ [$D(\beta)=D(\pi)-2$, resp.\ $D(\pi)-3$]. ($4\leq\omega$.) $\alpha$ and $\beta$ both generate $K_2$ modulo $K_1$, $J=1$, and
+the new product has $f(\nu(\alpha+\beta)+\lambda)=0+1$ by \ref{M2}. Lift to $G$.
+
+\emph{(2) There is no change at any vertex.} Then all $K_{e_i}$ on the path are equal, $L=K_1$ is cyclic by Lemma \ref{lem:span}, and $f(m_i(x))=1$ for all $i,x$, where $f:L\to\Z/p$. $G$ acts trivially on $L/pL$. If $n$ is even, a base cycle has $f(\pi)=-1$ by Lemma \ref{lem:par} (1); lift to $G$.
+
+Let $n$ be odd; then $p$ is odd. If $|S_0|=2$, $S_0=\{s,t\}$, then $G/L$ is abelian, so $[G,G]=L$ is cyclic, and \ref{GM} applies. Let $|S_0|\ge3$. $\delta(g):=f([s,g])$ is a homomorphism $G\to\Z/p$ by the formula for $[s,gh]$, and it is $0$ on $N=\gen sL$, since $[s,L]=TL\leq pL$. If $g_{b_0}=1$, $\delta(b_i)=i$. Let $t'\in S_0\setminus\{s\}$ be a generator that is not the label of $(b_0,b_1)$ up to inversion. It occurs in $W$, so $\delta(\tau')=1$ for $\tau'=t'$ or its
+inverse. $b_k:=b_0\tau'$ is not $b_1$, as $S_0$ is irredundant and $L\leq\Phi(G)$. $\delta(b_k)=1$ gives $k\equiv1$ modulo $p$, and $k\neq n-1$, because $p\mid n$ and $p\ne2$. So $2\le k\le n-2$, and
+\[ b_{k-1},b_{k-2},\dots,b_1,b_0,b_k,b_{k+1},\dots,b_{n-1}\]
+is a Hamiltonian path of $\Cay(G/N;S_0\setminus\{s\})$. Take it as $\mathcal T$, with a base cycle with gaps $0$ and $a-1$ alternating. The values of the two edges at $b_0$, directed along the path, have $f=-1$ and $f=1$. If $f(\pi)=0$, a pair $P(2)$ for these two edges changes $f(\pi)$ by $\pm2\neq0$ [all squares are closed in $X$]. Lift to $G$.
+\end{proof}
+
+\subsection{The primes 2 and \texorpdfstring{$q$}{q}}
+\begin{proposition}\label{prop:II2}
+Theorem \ref{thm:step} holds if $P=\{2,q\}$, $q$ odd, in World II.
+\end{proposition}
+\begin{proof}
+Now $2q\mid n$. ``No change for the prime $p$'' at a vertex of $W$ is defined as before, with the $p$-parts of the groups and values. Functionals: $f_p:(K_1)_p\to\Z/p$ with $f_p(m_1(x))=1$, if $(K_1)_p\neq0$; $D_p:K_j\to\Z/p$ kills $K_{j-1}$, $D_p(\mu_x)=1$, if $k_p(j)=1$. At $K_1\backslash G$ we want $f_p(\pi)\ne0$ for each $p\in P$ with $(K_1)_p\ne0$; then $\pi$ generates the cyclic group $K_1$ and we lift to $G$.
+
+\emph{(a) No change for $2$ and for $q$ anywhere.} As in the last proof $L=K_1$ is cyclic, all $f_p(m_i(x))=1$, and $f_2(\pi)=f_q(\pi)=-1$ for a base cycle.
+
+\emph{(b) A change for $q$ at some vertex.} The path starts with the two edges at this vertex, in the order for which $(K_{e_1})_q$ is not properly contained in $(K_{e_2})_q$. So $(K_1)_q\ne0$. If $(K_1)_2\ne0$, define $\sigma(2)$ as in Section \ref{sec:parity}; all $(K_e)_2$ are cyclic.
+
+\step{Levels $j\ge3$.} At active levels make $R(2)$; if $j=\sigma(2)$ and the parity condition of Lemma \ref{lem:par} (4) is not satisfied with $m=0$, make also $P(4)$ in the same copy. If $j_1\ge3$ and $\sigma(2)\geq3$ is not active, or larger than $j_1$, the measures of Section \ref{sec:F} are taken; they are written there once for all cases, and here only ranks $\leq1$ occur. We reach $K_2\backslash G$ with at least $2$ clean copies, $\omega\ge4$, and $f_2(\pi)=1$ if $(K_1)_2\neq0$ and $3\leq\sigma(2)\leq\infty$. If $L=K_2$, we are in $X$.
+
+\step{Level $2$.} We make $m\in\{0,1,2,3\}$ pairs, and one ring or no ring.
+
+\emph{Case} $(K_2)_q$ \emph{not cyclic.} We make $R(2)$ and go to $K_1$. $\mu_1$ generates $K_2/K_1$, so $\ell(\alpha)=1$, $J=\ell(\beta)$. By \ref{M2}, $f_q=J$ at the end. If $D_q(\beta)=D_q(\pi)-m-2\neq0$, $\ell(\beta)$ is a power of $2$ and $f_q\neq0$. This excludes one class of $m$ modulo $q$. If $(K_1)_2\ne0$ and $\sigma(2)=2$, Lemma \ref{lem:par} (4) prescribes $m$ modulo $2$ or is satisfied; if $(K_1)_2\neq0$ and $\sigma(2)>2$, $f_2(\pi)=1$ remains.
+
+\emph{Case} $(K_2)_q$ \emph{cyclic.} Then $(K_2)_q=(K_1)_q$, $\varphi:=f_q(m_2(x))\ne1$, and each pair changes $f_q(\pi)$ by $1-\varphi\neq0$. $K_2/K_1$ is a cyclic $2$-group.
+If $(K_1)_2\ne0$ and $(K_2)_2$ is not cyclic, make $R(2)$: we want $D_2(\beta)=D_2(\pi)-m-2\ne0$. Then $J=1$, $f_2=J=1$ at the end by \ref{M2}, and $f_q=\nu\bigl(f_q(\pi)+m(1-\varphi)-\varphi\bigr)+1$, which is $\neq0$ except for one class of $m$ modulo $q$.
+Otherwise we make no ring, but lift directly to $K_1\backslash G$. This needs $D_2(\pi)-m\ne0$ if $K_2\ne K_1$; at the end $f_2(\nu x)\neq0$ if $D_2(x)\ne0$, because $(K_2)_2$ is cyclic. If $K_2=K_1$, $(K_1)_2\ne0$ and $\sigma(2)=2$, then $f_2(m_2)=0$ and we need $f_2(\pi)+m=1$. If $K_2=K_1$ and $\sigma(2)>2$, there is no condition at $2$. $f_q=\nu(f_q(\pi)+m(1-\varphi))\ne0$ excludes one class of $m$ modulo $q$.
+
+So there is at most one condition modulo $2$ and one modulo $q$. If there are both, two values of $m\in\{0,1,2,3\}$ satisfy the first, and they differ by $2$; one of them satisfies the second. If there is only one, $m\in\{0,1\}$ suffices.
+
+\step{Places.} In $X$: $P(2),P(4),P(6)$, or $R(2),P(4),P(6),P(8)$ in one copy, $8\le a-2$. Otherwise in two clean copies: $P(2),P(4)$ in one and $P(2)$ in the other, resp.\ $R(2),P(4)$ and $P(2),P(4)$. If only one condition is present, one copy suffices ($R(2)$, $P(4)$).
+If $L=K_2$ (this includes $L=K_1$) and $3\le\sigma(2)<\infty$, only $X$ is available: $g_2=0$, $g_1=a-1$; if $f_2(\pi)=0$ for the base cycle, then we make first one pair for $e_{\sigma(2)},e_{\sigma(2)-1}$: for $\sigma(2)=3$ $E^3$ and $E^2$ at the columns $a-3$, $a-2$ (near form, $g_3=a-1$), for $\sigma(2)=4$ $E^4$ and $E^3$ at $a-2$, $a-3$ (far form, $g_4=0$, $g_3=a-1$), for $\sigma(2)\geq5$ anywhere on the straight parts of the rows $b_i$, $i\geq3$. $f_2(\pi)$ changes by $1$
+(Lemma \ref{lem:par} (3)). Then the only condition left is the one at $q$; it is satisfied with $m\in\{0,1\}$ by $P(2)$, resp.\ by $R(2)$ and $P(4)$, at the level $2$ in the near form, which uses only the columns $1,\dots,4$ of $b_0,b_1,b_2$.
+
+\emph{(c) No change for $q$, but one for $2$ at some vertex.} The path starts with the two edges there, such that $(K_{e_1})_2$ is not properly contained in $(K_{e_2})_2$. So $(K_1)_2\neq0$, $\sigma(2)=2$, $L_q=(K_1)_q\neq0$ is cyclic and all values have $f_q=1$. A base cycle has $f_q(\pi)=-1$ by Lemma \ref{lem:par} (1). All $K_j/K_{j-1}$ are $2$-groups. At an active level $j\ge3$: $P(2)$ if $D_2(\pi)=0$, then lift to $K_{j-1}$ (no ring). $f_q(\pi)$ is only multiplied by powers of $2$. Layout A, $d=2$; one copy at most is used before each lift, so $c\ge2$ remains.
+
+Level $2$: if $K_2=K_1$, then $f_2(m_2)=0$, and $P(2)$, if necessary, makes $f_2(\pi)=1$ without changing $f_q(\pi)$. Otherwise $(K_2)_2$ is not cyclic. [If it were cyclic and different from $(K_1)_2$, it would be $(K_{e_2})_2$, properly containing $(K_{e_1})_2$.] Make $r\in\{1,3\}$ rings and $m\in\{0,1\}$ pairs such that $D_2(\beta)=D_2(\pi)-m-2r\neq0$. The rings have products $\mu_1$, $\mu_3$ or $\mu_5$, which generate $K_2/K_1$, and so does $\beta$. So each of the $r+1$ cycles has one lift, and $r$ squares of $e_1$, one
+inside each ring, join them (Lemma \ref{lem:tree}). At the end $f_2=r=1$, and $f_q=\nu(f_q(\pi)-r)+r$, $\nu$ a power of $2$. If this were $0$ for $r=1$ and for $r=3$, the difference would give $2(1-\nu)=0$, $\nu=1$ and $f_q(\pi)=0$ in $\Z/q$, a contradiction. Places: in $X$ $R(2),R(4),R(6),P(8)$; otherwise $R(2),R(4)$ in one clean copy and $R(2),P(4)$ in another one [$\omega=a-4\geq4$]. Here $R(4)$ after $R(2)$ means the ring between $E_2$, which is a gap now, and $E_4$.
+\end{proof}
+
+\subsection{Three or more generators, at least two primes}\label{sec:star}
+\begin{proposition}\label{prop:star}
+Let $|S_0|\ge3$, $|P|\ge2$, World II, and $u$ the number of odd primes in $P$, $J=J_1(u)$. If $a\ge\max(9+4\lceil J/2\rceil,\,5+4J)$, then $\Cay(G;S_0)$ has a Hamiltonian cycle.
+\end{proposition}
+This covers all cases of Theorem \ref{thm:step} with $|S_0|\geq3$ in World II except $P=\{2,q\}$ and $|P|=1$: if $P$ consists of two odd primes, $a\ge15$ and $J=2$; if $|P|\ge3$, then $a\ge30$ with $J\leq 2$, or $a\ge105$ with $J\leq4$; and for each further prime $a$ grows at least by the factor $7$, while $J_1(4)\leq8$, $J_1(5)\leq17$, and the bound $(v+2)2^{v-1}$ grows by a factor $<3$.
+\begin{proof}
+\step{First row and $e_1$.} If $2\notin P$ or $(K_e)_2=0$ for some label, let $e_1$ be an edge of $W$ with such a label (any edge if $2\notin P$). Otherwise compare, at each row $b$ of $W$, the groups $(K_e)_2$, $(K_{e'})_2\ne0$ of the two edges of $W$ at $b$, both directed away from $b$ and formed with the same representative. (c1) They are equal at every row: take any edge as $e_1$. Then $(K_e)_2$ is the same group along $W$, so $L_2=(K_1)_2=:V$ is
+cyclic. (c2) At some row they are different and comparable: $b_0$ is this row, $e_1$ the edge with the larger group, $e_2$ the other one. (c3) At some row they are not comparable: $b_0$ is this row, $e_1,e_2$ the two edges.
+
+\step{Tree.} $W=b_0b_1\dots b_{n-1}$ with $e_1=(b_0,b_1)$. $b_0$ has a third neighbour $b_k$, $2\le k\le n-2$: otherwise $\Cay(G/N;S_0\setminus\{s\})$ has valency $2$ although $S_0\setminus\{s\}$ has at least two irredundant generators, so these are two involutions and $n$ is a power of $2$ ($G/N$ is nilpotent); but an odd prime divides $n$. $\mathcal T$ is the star $e_1$, $e_2=(b_0,b_{n-1})$, $e_3=(b_0,b_k)$ with the paths
+$b_1b_2\cdots b_{k-1}$ and $b_{n-1}b_{n-2}\cdots b_{k+1}$, whose edges are numbered $4,5,\dots$ from the star outwards. The partner of $e_2$ and of $e_3$ is $e_1$; the partner of a path edge is the edge before it. The partner of $e_j$ has a smaller number, so its squares are closed modulo $K_{j-1}$, and Section \ref{sec:steps} applies with the partner in the place of $e_{j-1}$.
+
+In case (c1) $f_2=1$ on all values, also on those of $e_3$: its label occurs in $W$, so $(K_{e_3})_2$ has the order $|V|$ and lies in the cyclic group $L_2$. ($f_2(m)=1$ for every generator $m$ of $V$.)
+
+\step{Columns.} $\alpha=-1$; $A=\{0,1\}$; $\beta=2$; $B=\{3,4\}$; $\gamma=5$; then $Q$: $4q$ columns; free columns; $D=\{a-3,a-2\}$. If some level $j\ge2$ is active, $q=\lceil J/2\rceil$. If not, $q=J$ and $B$, $D$ are left out. This needs $9+4q$, resp.\ $5+4q$ columns.
+
+\step{Base cycle.} Each edge of $\mathcal T$ gets one of the columns $\alpha,\beta,\gamma$ (``colours''), different ones for edges with a common row; all rows are joined by switching each edge at its colour. $e_1$ gets $\gamma$. Let $j^*$ be the largest active level, if there is one. $e_{j^*}$ gets $\alpha$. If $j^*\in\{2,3\}$, the other one of $e_2,e_3$ gets $\beta$. If $e_{j^*}$ lies on a path that starts at the end of $e_i$, then: if $i=1$, $e_2,e_3$ get $\alpha,\beta$; if $i\in\{2,3\}$, $e_i$ gets $\beta$ and the
+other one $\alpha$. The remaining path edges are coloured one after the other; each has at most two neighbours that are already coloured. If there is no active level $\geq2$, $e_2,e_3$ get $\alpha,\beta$. The result $\Gamma_{00}$ is a coherent Hamiltonian cycle of $X$. Let $e_\alpha,e_\beta$ be the ones of $e_2,e_3$ with the colours $\alpha,\beta$, and $b_\alpha,b_\beta$ their other ends.
+
+\step{Reserve.} Starting behind $\gamma$, $\Gamma_{00}$ passes the row $b_0$ to the right through $Q$, then at $\alpha$ turns to $b_\alpha$, and passes $b_\alpha$, later $b_\beta$, later $b_1$ to the left through $Q$ (visits of other rows come in between). Hence two squares in $Q$, on the edges $e,e'\in\{e_\alpha,e_\beta,e_1\}$ in this order and at the columns $x$, $x'$, are interlaced if and only if $e\ne e'$ and $x<x'$. Divide $Q$ into $q$ blocks of $4$ columns. $\mathcal S$ is the set of the squares of
+$e_\alpha$ at the first and of $e_\beta$ at the third column of each block, $F_0$ the set of the squares of $e_1$ at the second and fourth columns; $|\mathcal S|=|F_0|=2q$.
+
+\emph{Claim: $\Gamma_0:=\Gamma_{00}^{\mathcal S}$ is a Hamiltonian cycle and $A_{\Gamma_0}[F_0]$ is nonsingular.} $A[\mathcal S]=\begin{psmallmatrix}0&U\\U^t&0\end{psmallmatrix}$ with a unitriangular $U$, so it is nonsingular. Order $\mathcal S$ and $F_0$ by columns; the matrix between them is unitriangular, because the square of $e_1$ at $x'$ is interlaced exactly with the elements of $\mathcal S$ at columns $<x'$; and $A[F_0]=0$. So $A[\mathcal S\cup F_0]$ has determinant $1$. By Lemma \ref{lem:rank} (1) $\Gamma_{00}^{\mathcal S}$ and
+$\Gamma_{00}^{\mathcal S\cup F_0}$ are Hamiltonian cycles, and the second one is $\Gamma_0^{F_0}$. (Two squares of $e_1$ in $F_0$ are two columns apart, and the first is not adjacent to $\gamma$.)
+
+\emph{The reserve survives.} Let $U$ be a set of squares of $e_1$ in $Q$ with $A_\Gamma[U]$ nonsingular in $H\backslash G$, $K_{j-1}\le H\leq K_j$, $j\geq2$, and let $\Gamma'$ arise from $\Gamma$ by a pair, or by a ring step to $K_{j-1}\backslash G$, outside $Q$. Then $A_{\Gamma'}[\tilde U]$ is nonsingular for the set $\tilde U$ of all lifts of $U$. Indeed $\Gamma^U$ is one cycle, it contains the same gaps and straight pieces, and its product is the same modulo $K_1\le K_{j-1}$. So the same operation, with the same squares for joining, turns $\Gamma^U$ into one cycle, and this is
+$\Gamma'^{\,\tilde U}$.
+
+\step{Steps.} For $j=n-1,\dots,2$ active: a ring step (Lemma \ref{lem:ring}, no condition) next to the gap of $e_j$: for $j=j^*$ in $D$, to the left of $\alpha$; otherwise in a clean copy in $A$ (colour $\alpha$, to the right), $B$ (colour $\beta$, to the right) or $B$ (colour $\gamma$, to the left). Each step after the first one changes one copy only, in $A\cup B$. All indices are $\ge2$, so at least two copies are clean after the first step and before each later one.
+
+\step{The prime $2$.} Let $V=(K_1)_2\neq0$. (c1): $f_2(\pi)=1$ always, as in Lemma \ref{lem:par} (1), (2). (c2), (c3): this is the situation of Lemma \ref{lem:par} (3), (4) with $\sigma(2)=2$; the proof uses only $e_1$ and $e_2$. In case (c2) $(K_2)_2=V$. If the condition of Lemma \ref{lem:par} (4) is not satisfied with $m=0$, resp.\ if $K_2=K_1$ and $f_2(\pi)=0$, make before the step from $K_2$ to $K_1$ one pair $P(2)$ in the near form for $e_2$ and its partner $e_1$ in $A$, counted from the gap of $e_2$ [$A$ is
+next to $\alpha$ on the right and next to $\beta$ on the left]: in $X$, if no step was made before (then the step $K_2\to K_1$ uses $D$), otherwise in a clean copy; another one is left for the step. So $f_2(\pi)=1$ in $K_1\backslash G$.
+
+\step{The end.} In $K_1\backslash G$ there is a set of squares of $e_1$ in $Q$ with a nonsingular matrix and at least $2J$ elements: $2q=2J$ if no level was active, at least $2\cdot2q\geq2J$ otherwise. By Lemma \ref{lem:rank} (2) $J$ pairs of them can be switched one after the other, with one cycle each time. For an odd $\ell\in P$ with $(K_1)_\ell\ne0$ each pair changes $f_\ell(\pi)$ by $-2\neq0$; $f_2(\pi)$ does not change. For one $i\in\{0,\dots,J\}$ all $f_\ell(\pi)$ are $\ne0$ after $i$ pairs. Then $\pi$ generates
+the cyclic group $K_1$, and we lift to $G$.
+\end{proof}
+
+\subsection{Two generators, at least two primes}\label{sec:II-two}
+\begin{proposition}\label{prop:II-two}
+Theorem \ref{thm:step} holds in World II if $|S_0|=2$ and either $|P|\ge3$ or $P$ consists of two odd primes.
+\end{proposition}
+\begin{proof}
+$S_0=\{s,t\}$. $G/L$ is abelian, so $L=[G,G]$. We may choose $b_i=t^i$; all edges have the label $t$, $m_i(x)=\theta^{i-1}\sigma^xd$, $d=[s,t]$, $\theta$ the action of $t$. $(K_1)_p=\gen{d_p}\neq0$ for all $p\in P$. Let
+\[\Cc'=\{p\in P:\theta(K_1)_p=(K_1)_p\},\qquad\Nc'=P\setminus\Cc'.\]
+For $p\in\Cc'$ $L_p=(K_1)_p$, and $f_p(m_i(x))=1$ for all $i,x$, where $f_p:(K_1)_p\to\Z/p$, $f_p(d)=1$. For $p\in\Nc'$ $(K_1)_p$ and $\theta(K_1)_p$ are different groups of the same order, so $(K_2)_p$ is not cyclic. If $\Nc'=\emptyset$, $L=[G,G]$ is cyclic and \ref{GM} applies. Let $\Nc'\ne\emptyset$; $\nu:=|K_2/K_1|$ has exactly the prime divisors $p\in\Nc'$, and $K_2/K_1$ is cyclic.
+
+\step{Numbers.} $\Cc'_{odd}=\Cc'\setminus\{2\}$, $\nu_0=\prod_{p\in\Nc'}p$. $J=0$ if $\Cc'_{odd}=\emptyset$, $J=1$ if $|\Cc'_{odd}|=1$, and $J=J_1(\text{number of odd primes in }P)$ otherwise. $q=1$ if $J=0$, and $q=2+\lceil 2J/(\nu_0-1)\rceil$ otherwise.
+
+\step{From $L$ to $K_2$.} Layout A with $d=2$, and at each active level $j\ge3$ one ring step without condition. At least one copy of $K_2\backslash G$ is clean ($X$, if $L=K_2$). If $2\in\Cc'$, then $f_2(\pi)=1$ by Lemma \ref{lem:par}, $\sigma(2)=\infty$.
+
+\step{At $K_2$.} For $p\in\Nc'$ let $D_p:K_2\to\Z/p$ kill $K_1$, $D_p(\mu_x)=1$. In a clean copy make $P(4),P(6),\dots,P(2(q+\kappa))$ and $R(2)$. Then $\alpha=\mu_1$, $D_p(\beta)=D_p(\pi)-(q-1+\kappa)-2$. Choose $\kappa\in\{0,\dots,J(\Nc')\}$ with $D_p(\beta)\ne0$ for all $p\in\Nc'$. $\alpha$ and $\beta$ generate $K_2/K_1$; one lift of $E^1_1$ joins their lifts. The result is a Hamiltonian cycle $\Gamma_1$ of $K_1\backslash G$ with product
+$\nu(\pi^\circ-\mu_2)+\lambda$, $\pi^\circ$ the product after the pairs, $\lambda$ a value of $e_1$.
+
+\step{Reserve.} Let $\mathcal F$ be the set of the $(q-1)\nu$ lifts of the switched squares $E^1_{2i-1}$, $i=2,\dots,q$, of the first $q-1$ pairs. \emph{Claim: $\rk A_{\Gamma_1}[\mathcal F]=(q-1)(\nu-1)+1-g$ with some divisor $g$ of $\nu$.} We switch all of $\mathcal F$ back. In $K_2\backslash G$ the squares $E^2_2,E^2_4,\dots,E^2_{2q}$ (and those of the last $\kappa$ pairs) are then switched, $E^1_1,\dots,E^1_{2q-1}$ are not: there are $q$ rings with the products $\mu_1,\mu_3,\dots,\mu_{2q-1}$, which generate $K_2/K_1$, and one other cycle, with $g$ lifts, $g\mid\nu$. (The last $\kappa$ pairs do not
+change the number of cycles.) The one join at $E^1_1$ connects two different cycles. So there are $q+g-1$ cycles, and Lemma \ref{lem:rank} (1) gives the rank $(q-1)\nu-(q+g-2)$.
+
+If $J\ge1$, the rank is $\ge(q-2)(\nu-1)\ge2J$. By Lemma \ref{lem:rank} (2), for each $i\in\{0,\dots,J\}$ some $2i$ squares of $\mathcal F$ can be switched back with one cycle as the result.
+
+\step{The end.} The product $\pi_i$ of this cycle has, for $p\in\Nc'$, $f_p(\pi_i)=0+1-2i$ by \ref{M2} (every value of $e_1$ has $f_p=1$; switching back one square of $e_1$ after normalization changes the sum by $-1$, because switching it changed the sum by $+1$ at the level $2$). For $p\in\Cc'$, $f_p(\pi_i)=\nu(f_p(\pi^\circ)-1)+1-2i$. For $p=2$ this is $1$ in both cases. If $\Cc'_{odd}=\emptyset$, take $i=0$. If $|\Cc'_{odd}|=1$, $i=0$ and $i=1$ are right at all $p\in\Nc'$, and one of them at the prime in $\Cc'_{odd}$.
+Otherwise each odd prime excludes at most one class of $i$, and $J=J_1$ allows a choice. So $\pi_i$ generates the cyclic group $K_1$. Lift to $G$.
+
+\step{Columns.} The distances used are $\le2(q+\kappa)$; in a clean copy $a-4$ are available. Two odd primes, $a\ge15$: $\Nc'=P$: $q=1$, $\kappa\le2$: $6$. $|\Nc'|=1$: $q\le3$, $\kappa\leq1$: $8$. $|P|=3$, $2\in P$, $a\ge30$: $\Nc'=\{2\}$: $J\leq2$, $q\le6$, $\kappa\leq1$: $14$; $\Nc'=\{p\}$, $p$ odd: $J=1$, $q\le3$, $\kappa\le1$: $8$; $|\Nc'|=2$: $q\le3$, $\kappa\le3$: $12$; $\Nc'=P$: $q=1$, $\kappa\le5$: $12$. $|P|=3$, $2\notin P$, $a\ge105$: $J\le4$, $q\le6$,
+$\kappa\le4$: $20$. $|P|\ge4$ with $v$ odd primes: $q\le2+2J_1(v)$, $\kappa\le2J_1(v)+1$, so $2(3+4J_1(v))\le a-4$ is enough: $v=3$: $38$ and $a\ge210$; $v=4$: $70$ and $a\ge1155$; $v=5$: $142$ and $a\geq15015$; then the left side grows by a factor $<3$ with each prime.
+\end{proof}

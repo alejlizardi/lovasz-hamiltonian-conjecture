@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Hamiltonian cycles in Cayley graphs of nilpotent groups with abelian commutator subgroup},
+ pdfauthor={alejlizardi (found and written by an AI system)},
+ pdfsubject={Every connected Cayley graph of a finite nilpotent group with abelian commutator subgroup and at least three elements has a Hamiltonian cycle (a case of the Lovasz conjecture). MSC 2020: 05C45, 05C25, 20D15.},
+ pdfkeywords={Lovasz conjecture, Hamiltonian cycle, hamiltonian cycle, Cayley graph, vertex-transitive graph, nilpotent group, metabelian group, abelian commutator subgroup, p-group}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{setup}[theorem]{Setting}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\cl}[2]{\langle #1\rangle^{#2}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Nc}{\mathcal N}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\bino}[2]{\binom{#1}{#2}}
+\newcommand{\case}[1]{\medskip\noindent\textbf{#1}}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\rad}{rad}
+\allowdisplaybreaks
+\setlist{itemsep=2pt,topsep=3pt}
+\title{Hamiltonian cycles in Cayley graphs of nilpotent groups\\ with abelian commutator subgroup}
+\author{\texttt{alejlizardi}\thanks{The theorems and proofs of this text were found and written by an AI system and checked only by other
+runs of AI systems. No mathematician has reviewed them. They are not formalized.}}
+\date{Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every connected Cayley graph of a finite nilpotent group $G$ with $|G|\ge 3$ has a Hamiltonian cycle if the commutator
+subgroup of $G$ is abelian. In particular this holds for all finite nilpotent groups of nilpotency class at most $3$. There is no
+condition on the generating set, on the primes dividing $|G|$, or on the number of non-abelian Sylow subgroups. We also prove the
+statement for all nilpotent groups of order $2^ap^b$, $p$ an odd prime, of any class. This is a case of the question of Lov\'asz
+whether every connected vertex-transitive graph has a Hamiltonian path.
+\end{abstract}
+\input{s1-intro}
+\input{s2-graphs}
+\input{s3-steps}
+\input{s4-worldII}
+\input{s5-worldI-small}
+\input{s6-end}
+\input{s7-worldI-many}
+\input{s8-twoprimes}
+\input{s9-refs}
+\end{document}
