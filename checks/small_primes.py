@@ -2,7 +2,7 @@
 literally on random voltage data and walks every cycle.
 
 This is a TEST of the text on random samples.  No step of the proof rests on it.
-usage: python small_primes.py <first seed> <number of seeds> [max points] [all|parity]
+usage: python small_primes.py <first seed> <number of seeds> [max points] [all|parity|combined|twochange]
 """
 import random
 import sys
@@ -942,10 +942,10 @@ class Run:
             self.protected()
             return
         self.descend()
-        if not self.N and not self.C:      # K_1 = 0: only the levels are tested
-            if self.H.n != 1:
-                raise Bad('end')
+        if not self.N:      # K_1 = 0: only the levels are tested
             self.C_.ham(self.H)
+            if self.H.n != self.K[1].n or not self.good_end():
+                raise Bad('end')
             return
         self.level1()
 
@@ -1162,6 +1162,51 @@ def parity_case(rng):
     return M, a, m, rng.choice(fixed)
 
 
+def combined_case(rng):
+    """P = {2,p}, sigma(2) = j1+1 and rank >= 3 at the level j1 (Section 5.4 (G), last part); K_1 = 0 at p or not"""
+    a, p = rng.choice([(10, 5), (10, 5), (14, 7), (30, 3), (30, 5), (90, 3)])
+    n = rng.choice([4, 6])
+    k = rng.randint(3, min(ppart_of(a, p), 5))
+    j1 = rng.randint(2, n - 2)
+    M = Module([('Z', 2, 1, 1), ('F', p, k)] + ([('F', p, 2)] if p ** (k + 2) * 2 * n * a <= LIMIT else []))
+    if M.size * n * a > LIMIT:
+        return None
+    m = []
+    for i in range(1, n):
+        v = [1 if i <= j1 else 0 if i == j1 + 1 else rng.randrange(2)] + [0] * (M.d - 1)
+        if i == j1:
+            v[1:1 + k] = [rng.randint(1, p - 1)] + [rng.randrange(p) for _ in range(k - 1)]
+        if i == 1 and M.d > 1 + k:
+            v[1 + k:] = [rng.randint(1, p - 1), rng.randrange(p)]
+        if i > j1:
+            v[1:] = [rng.randrange(p) for _ in range(M.d - 1)]
+        m.append(M.idx(v))
+    fixed = [c for c in range(M.size) if M.sig(c) == c]
+    return M, a, m, rng.choice(fixed)
+
+
+def twochange_case(rng):
+    """World II, P = {2,q}, q constant, a change at 2 between e_1 and e_2 (Proposition 4.2 (c))"""
+    a, q = rng.choice([(10, 5), (14, 7), (20, 5), (30, 3), (30, 5)])
+    n = rng.choice([4, 6, 8])
+    r2 = rng.choice([2, 2, 3])
+    M = Module([('Z', q, 1, 1)] + [('Z', 2, 1, 1)] * r2)
+    if M.size * n * a > LIMIT:
+        return None
+    m = []
+    for i in range(1, n):
+        two = [0] * r2
+        if i == 1:
+            two[0] = 1
+        elif i == 2:
+            two = rng.choice([[0] * r2, [0, 1] + [0] * (r2 - 2), [1, 1] + [0] * (r2 - 2)])
+        else:
+            two = [rng.randrange(2) for _ in range(r2)]
+        m.append(M.idx([1] + two))
+    fixed = list(range(M.size))
+    return M, a, m, rng.choice(fixed)
+
+
 # --- random data ------------------------------------------------------------------------------------------
 def random_case(rng):
     a = rng.choice([10, 10, 10, 14, 15, 15, 20, 20, 21, 22, 30, 30, 40, 45])
@@ -1216,7 +1261,7 @@ def admissible(R):
     """the hypotheses that come from the group and from the choice of e_1"""
     if R.K[R.n - 1].n != R.M.size:
         return False
-    if not R.N and (R.C or R.K[1].n > 1):
+    if not R.N and (R.C or R.K[1].n > 1) and not any(R.kpj[j, p] >= 3 for j in range(2, R.n) for p in R.P if R.C == [2]):
         return False                       # World II, or e_1 badly chosen
     K1zero = R.K[1].n == 1
     if 2 in R.P and not K1zero:
@@ -1245,7 +1290,7 @@ def main():
     tot, ok, fails = Counter(), 0, 0
     for seed in range(s0, s0 + cnt):
         rng = random.Random(seed)
-        case = parity_case(rng) if mode == 'parity' else random_case(rng)
+        case = {'parity': parity_case, 'combined': combined_case, 'twochange': twochange_case}.get(mode, random_case)(rng)
         if case is None:
             continue
         M, a, m, r0 = case
