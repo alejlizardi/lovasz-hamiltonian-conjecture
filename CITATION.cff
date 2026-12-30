@@ -5,6 +5,7 @@ type: software
 authors:
   - alias: alejlizardi
 version: "nilpotent-groups-v1.0"
+date-released: "2026-12-30"
 repository-code: "https://github.com/alejlizardi/lovasz-hamiltonian-conjecture"
 # CC-BY-4.0 applies to the texts, MIT to the programs in checks/ (see README.md).
 license:
